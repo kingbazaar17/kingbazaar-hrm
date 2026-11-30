@@ -6,7 +6,7 @@ export const getTodayAttendance = async (req: Request, res: Response) => {
   try {
     await connectDB();
     const { employeeId } = req.params;
-    const workDate = getWorkDate(new Date());
+    const workDate = getWorkDate(new Date()); // current workdate
 
     const attendance = await Attendance.findOne({
       employeeId,

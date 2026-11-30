@@ -3,34 +3,37 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 import AttendancePage from '../../../components/attendance.page';
 import { LogoutButton } from '../../../components/logout.button';
 import AttendanceTimer from '../../../components/attendance.timer';
-import { useState } from 'react';
+import EmployeeProfile from '../../../components/employee.profile';
 
 export const Route = createFileRoute('/employee/')({
     beforeLoad: async () => {
-    const session = await checkUserSession();
-    if(!session.authenticated)
-    {
-        throw redirect({to : "/employee/login"});
-    }
-    if(session.user.role === "admin")
-    {
-        throw redirect({to : "/admin"});
-    }
-    if(session.user.role === "semi_admin")
-    {
-        throw redirect({to : "/semi-admin"});
-    }
+        const session = await checkUserSession();
+        console.log("Session", session);
+
+        if (!session.authenticated) {
+            throw redirect({ to: "/employee/login" });
+        }
+        if (session.user.role === "admin") {
+            throw redirect({ to: "/admin" });
+        }
+        if (session.user.role === "semi_admin") {
+            throw redirect({ to: "/semi-admin" });
+        }
+        return {
+            user: session.user
+        }
     },
     component: RouteComponent,
 })
 
 function RouteComponent() {
-    const [countdownEndsAt, setCountdownEndsAt] = useState<string | null>(null);
     return (
         <main>
+            <AttendancePage />
+            <AttendanceTimer />
+            <EmployeeProfile />
             <div className='w-40'>
-                <AttendancePage/>
-                <LogoutButton/>
+                <LogoutButton />
             </div>
         </main>
     )

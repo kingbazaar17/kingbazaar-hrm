@@ -5,7 +5,6 @@ import EmployeeModel from "#/models/employee.model";
 import AdminModel from "#/models/admin.model";
 import { verifyAccessToken } from "#/lib/auth/jwt";
 import { ACCESS_COOKIE } from "../../helpers/access.cookie";
-
 export const checkUserSession = createServerFn({ method: "GET" })
   .handler(async () => {
     const token = getCookie(ACCESS_COOKIE);
@@ -48,7 +47,7 @@ export const checkUserSession = createServerFn({ method: "GET" })
       _id,
       status: "active",
     })
-      .select("_id employeeName employeeId category status")
+      .select("_id employeeName employeeId category status employeeSalary presence createdAt updatedAt")
       .lean();
 
     if (employee) {
@@ -57,9 +56,14 @@ export const checkUserSession = createServerFn({ method: "GET" })
         accountType: "employee" as const,
         user: {
           _id: employee._id.toString(),
-          name: employee.employeeName,
+          employeeName: employee.employeeName,
           employeeId: employee.employeeId,
+          employeeSalary : employee.employeeSalary,
+          presence : employee.presence,
+          status : employee.status,
           category: employee.category,
+          createdAt : employee.createdAt,
+          updatedAt : employee.updatedAt,
           role: "employee" as const,
         },
       };

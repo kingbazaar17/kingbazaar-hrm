@@ -21,4 +21,6 @@ export type EmployeeSchemaType = {
     status : UserStatus,
     category : employeeCategory,
     presence :  UserPresence,
+    createdAt : Date,
+    updatedAt : Date,
 }
