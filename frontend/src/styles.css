@@ -1,0 +1,23 @@
+
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  touch-action: pan-x pan-y ;
+}
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+@utility auto-theme{
+  @apply dark:bg-neutral-900 dark:text-white not-dark:bg-gray-200 not-dark:text-black;
+}
+@utility interactive-button{
+  @apply w-full rounded-xl cursor-pointer bg-blue-600 px-4 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+}

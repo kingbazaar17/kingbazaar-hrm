@@ -1,0 +1,15 @@
+export enum employeeCategory {
+  SALES = "sales",
+  SOFTWARE_DEVELOPER = "software_developer",
+  FRONTEND_DEVELOPER = "frontend_developer",
+  BACKEND_DEVELOPER = "backend_developer",
+  FULL_STACK_DEVELOPER = "full_stack_developer",
+  UI_UX_DESIGNER = "ui_ux_designer",
+  GRAPHIC_DESIGNER = "graphic_designer",
+  DIGITAL_MARKETING = "digital_marketing",
+  ACCOUNTANT = "accountant",
+  HR = "hr",
+  CUSTOMER_SUPPORT = "customer_support",
+  MANAGER = "manager",
+  OTHER = "other",
+}
