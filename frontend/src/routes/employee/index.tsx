@@ -32,7 +32,7 @@ function RouteComponent() {
             <AttendancePage />
             <AttendanceTimer />
             <EmployeeProfile />
-            <div className='w-40'>
+            <div className='w-2xl'>
                 <LogoutButton />
             </div>
         </main>

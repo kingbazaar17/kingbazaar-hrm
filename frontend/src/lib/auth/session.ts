@@ -17,7 +17,7 @@ export async function getSessionUser() {
     }
     return {
         _id : String(user._id.toString()) as string,
-        name : user.name as string,
+        employeeName : user.employeeName as string,
         employeeId : user.employeeId as string,
         role : user.role as UserRole,
         status : user.status as UserStatus,

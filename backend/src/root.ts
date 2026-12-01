@@ -1,5 +1,5 @@
 import express, {type Express} from "express"
-import { attendanceRoute, getTodayAttendanceRoute } from "../routes/attendance.routes";
+import { attendanceRoute, employeeLogoutRoute, getTodayAttendanceRoute } from "../routes/attendance.routes";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 configDotenv();
@@ -15,7 +15,7 @@ app.get("/cors-test", (req, res) => {
 });
 app.use("/api/attendance", attendanceRoute);
 app.use(getTodayAttendanceRoute);
-app.listen(9000, "0.0.0.0", ()=>{
+app.use(employeeLogoutRoute);
+app.listen(9000, ()=>{
    console.log("Server is running on port 9000");
-    
 })

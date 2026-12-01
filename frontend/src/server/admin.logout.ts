@@ -2,7 +2,7 @@ import { setCookie } from "@tanstack/react-start/server"
 import { ACCESS_COOKIE } from "../../helpers/access.cookie"
 import { createServerFn } from "@tanstack/react-start"
 
-export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
+export const LogoutCookie_clear = createServerFn({ method: "POST" }).handler(async () => {
     {
         setCookie(ACCESS_COOKIE, "", {
             httpOnly: true,

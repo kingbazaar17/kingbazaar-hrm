@@ -36,23 +36,26 @@ const attendanceSchema = new Schema(
 
     checkIn: Date,
     checkOut: Date,
-    workingHours: {
-      workedMinutes: {
-        type: Number,
-        default: 0,
-      },
-      overtimeMinutes: {
-        type: Number,
-        default: 0,
-      },
+    logoutType: {
+      type: String,
+      default : undefined,
+      enum : ["normal", "early", "emergency"],
     },
-
+    workingDuration: {
+      hours: { type: Number, default: 0 },
+      minutes: { type: Number, default: 0 },
+      seconds: { type: Number, default: 0 },
+      totalSeconds: { type: Number, default: 0 }
+    },
     status: {
       type: String,
       enum: ["present", "absent", "half-day", "leave"],
       default: "present",
     },
-
+    emergencyReason: {
+      type: String,
+      trim: true,
+    },
     salary: {
       dailySalary: {
         type: Number,
@@ -60,11 +63,9 @@ const attendanceSchema = new Schema(
       },
       fileName: {
         type: String,
-        required: true,
       },
       mimeType: {
         type: String,
-        required: true,
       },
       payablePercentage: {
         type: Number,
