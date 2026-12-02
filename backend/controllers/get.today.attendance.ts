@@ -21,17 +21,20 @@ export const getTodayAttendance = async (req: Request, res: Response) => {
       });
     }
 
-    const countdownEndsAt = new Date(
+    const countdownEndsAt = attendance.checkOut ? null : new Date(
       new Date(attendance.checkIn!).getTime() + 8 * 60 * 60 * 1000
     );
-
     return res.json({
       success: true,
       hasAttendance: true,
       data: {
         checkIn: attendance.checkIn,
         countdownEndsAt,
+        workingDuration : attendance.workingDuration ?? null,
+        checkOut : attendance.checkOut ?? null,
         attendanceImage: attendance.attendanceImage,
+        logoutType : attendance.logoutType,
+        emergencyReason : attendance.emergencyReason,
       },
     });
   } catch (error) {

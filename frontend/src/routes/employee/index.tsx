@@ -30,11 +30,8 @@ function RouteComponent() {
     return (
         <main>
             <AttendancePage />
-            <AttendanceTimer />
             <EmployeeProfile />
-            <div className='w-2xl'>
-                <LogoutButton />
-            </div>
+            <LogoutButton />
         </main>
     )
 }

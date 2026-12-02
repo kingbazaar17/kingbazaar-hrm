@@ -5,7 +5,7 @@ import { configDotenv } from "dotenv";
 configDotenv();
 const app : Express = express();
 app.use(cors({
-    origin : "https://localhost:3000",
+    origin : ["https://localhost:3000", "https://192.168.29.146:3000"],
     methods : ["GET", "POST", "PATCH", "PUT", "DELETE"],
     credentials : true,
 }))

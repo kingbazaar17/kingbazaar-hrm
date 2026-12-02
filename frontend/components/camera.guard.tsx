@@ -28,7 +28,7 @@ export default function CameraGuard() {
 
   if (status === "checking") {
     return (
-      <div className="flex min-h-screen items-center justify-center text-2xl tracking-wide font-semibold">
+      <div className="flex dark:text-white  min-h-screen items-center justify-center text-2xl tracking-wide font-semibold absolute inset-0 not-dark:bg-white dark:bg-neutral-800  max-h-screen text-center">
         Checking device compatibility...
       </div>
     );
@@ -36,7 +36,7 @@ export default function CameraGuard() {
 
   if (status === "unavailable") {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6">
+      <div className="flex min-h-screen items-center justify-center p-6 absolute inset-0 bg-neutral-800">
         <div className="max-w-md text-center">
           <h1 className="text-2xl font-semibold">
             Camera Required

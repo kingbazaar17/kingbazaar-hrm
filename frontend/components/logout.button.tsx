@@ -10,33 +10,44 @@ export function LogoutButton() {
   const [emergency, setEmergency] = useState(false);
   const [emergencyReason, setEmergencyReason] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const handleLogout = async () => {
+const handleLogout = async () => {
     if (loading) return;
-
     setLoading(true);
 
     try {
-      if (user.role === "employee") {
-        await employeeAttendanceLogout({
-          data: {
-            logoutType: emergency ? "emergency" : undefined,
-            emergencyReason: emergency ? emergencyReason.trim() : undefined,
-          },
-        });
-        LogoutCookie_clear();
-        await navigate({to : "/", replace : true});
-        return;
-      }
+        if (user.role === "employee") {
+            try {
+                await employeeAttendanceLogout({
+                    data: {
+                        logoutType: emergency ? "emergency" : undefined,
+                        emergencyReason: emergency
+                            ? emergencyReason.trim()
+                            : undefined,
+                    },
+                });
+            } catch (error) {
+                if (
+                    !(error instanceof Error) ||
+                    error.message !== "Already logged out"
+                ) {
+                    throw error;
+                }
+            }
 
-      await LogoutCookie_clear();
-      await navigate({ to: "/", replace: true });
+            await LogoutCookie_clear();
+            await navigate({ to: "/", replace: true });
+            return;
+        }
+
+        await LogoutCookie_clear();
+        await navigate({ to: "/", replace: true });
 
     } catch (error) {
-      console.error("Logout failed:", error);
+        console.error("Logout failed:", error);
     } finally {
-      setLoading(false);
+        setLoading(false);
     }
-  };
+};
 
   return (
     <div className="flex flex-col gap-6 items-center">

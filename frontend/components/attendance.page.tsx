@@ -1,78 +1,124 @@
 import { useEffect, useState } from "react";
 import Camera from "./camera";
 import { checkUserSession } from "#/server/user.session";
+import { BACKEND_URL } from "../helpers/env.provider";
+import AttendanceTimer from "./attendance.timer";
+
 export default function AttendancePage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
+  const [hasAttendance, setHasAttendance] = useState<boolean | null>(null);
+
+  // Check today's attendance when page loads
   useEffect(() => {
-    fetch("http://localhost:9000/cors-test", {
-      credentials: "include",
-    })
-      .then(res => res.json())
-      .then(console.log)
-      .catch(console.error);
-  },[])
-const handleCapture = async (photo: Blob) => {
-  try {
-    setUploading(true);
-    setMessage("");
+    const checkAttendance = async () => {
+      try {
+        const session = await checkUserSession();
 
-    const session = await checkUserSession();
-    console.log(session);
-    
-    if(!session.authenticated || session.accountType !== "employee" || !session.user?.employeeId)
-    {
-      throw new Error("Employee login required")
-    }
-    const extensionMap: Record<string, string> = {
-      "image/jpeg": "jpg",
-      "image/png": "png",
-      "image/webp": "webp",
-    };
-    
-    const extension = extensionMap[photo.type];
-    
-    if (!extension) {
-      throw new Error("Unsupported image format");
-    }
-    const employeeId = session.user.employeeId;
-    const formData = new FormData();
-    formData.append("photo", photo, `attendance.${extension}`);
-    formData.append("employeeId", employeeId);
-     console.log("Gand the data ",formData);
-     
-    const response = await fetch(
-      "http://localhost:9000/api/attendance/capture",
-      {
-        method: "POST",
-        body: formData,
+        if (
+          !session.authenticated ||
+          session.accountType !== "employee" ||
+          !session.user?.employeeId
+        ) {
+          throw new Error("Employee login required");
+        }
+
+        const response = await fetch(
+          `${BACKEND_URL}/api/attendance/today/${session.user.employeeId}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Unable to check attendance");
+        }
+
+        setHasAttendance(result.hasAttendance);
+      } catch (error) {
+        console.error(error);
+        setMessage(
+          error instanceof Error ? error.message : "Unable to check attendance"
+        );
+        setHasAttendance(false);
       }
-    );
+    };
 
-    const result = await response.json();
+    checkAttendance();
+  }, []);
 
-    if (!response.ok) {
-      throw new Error(result.message || "Attendance failed");
+  const handleCapture = async (photo: Blob) => {
+    try {
+      setUploading(true);
+      setMessage("");
+
+      const session = await checkUserSession();
+
+      if (
+        !session.authenticated ||
+        session.accountType !== "employee" ||
+        !session.user?.employeeId
+      ) {
+        throw new Error("Employee login required");
+      }
+
+      const extensionMap: Record<string, string> = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+      };
+
+      const extension = extensionMap[photo.type];
+
+      if (!extension) {
+        throw new Error("Unsupported image format");
+      }
+
+      const formData = new FormData();
+      formData.append("photo", photo, `attendance.${extension}`);
+      formData.append("employeeId", session.user.employeeId);
+
+      const response = await fetch(
+        `${BACKEND_URL}/api/attendance/capture`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Attendance failed");
+      }
+
+      setMessage("Attendance recorded successfully!");
+      setHasAttendance(true);
+
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Something went wrong"
+      );
+    } finally {
+      setUploading(false);
     }
-
-    setMessage("Attendance recorded successfully!");
-  } catch (error) {
-    setMessage(
-      error instanceof Error ? error.message : "Something went wrong"
-    );
-  } finally {
-    setUploading(false);
-  }
-};
+  };
 
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Attendance</h1>
 
-      <Camera onCapture={handleCapture} />
+      {hasAttendance === null ? (
+        <p>Checking attendance...</p>
+      ) : hasAttendance ? (
+        <AttendanceTimer />
+      ) : (
+        <>
+        <Camera onCapture={handleCapture} />
+        <p className="text-red-500 text-sm">Capture today's attendance to continue working</p>
+        </>
+      )}
 
       {uploading && <p>Uploading attendance photo...</p>}
-
       {message && <p>{message}</p>}
     </div>
   );
