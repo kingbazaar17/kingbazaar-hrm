@@ -1,16 +1,43 @@
+
 import type { Request, Response } from "express";
 import { Attendance } from "../model/attendance.model";
+import { MonthlySalary } from "../model/monthly.salary"; 
+import { SalarySettings } from "../model/salary.settings.model"; 
 import { fileTypeFromBuffer } from "file-type";
 import imagekit from "../utils/imagekit";
 import connectDB from "../utils/db";
 import { getWorkDate } from "../helpers/getWorkDate";
+
+const getOfficeTime = (date: Date) => {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+    }).formatToParts(date);
+
+    const hour = Number(parts.find(p => p.type === "hour")?.value);
+    const minute = Number(parts.find(p => p.type === "minute")?.value);
+
+    return {
+        time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+        minutes: hour * 60 + minute,
+    };
+};
+
+const timeToMinutes = (time: string) => {
+    const [hour, minute] = time.split(":").map(Number);
+    return hour * 60 + minute;
+};
 
 export const attendanceController = async (
     req: Request,
     res: Response,
 ) => {
     await connectDB();
+
     let uploadedFileId: string | undefined;
+    let attendanceSaved = false;
 
     try {
         if (!req.file) {
@@ -21,6 +48,7 @@ export const attendanceController = async (
         }
 
         const { employeeId } = req.body;
+
         if (!employeeId || typeof employeeId !== "string") {
             return res.status(400).json({
                 success: false,
@@ -46,6 +74,7 @@ export const attendanceController = async (
 
         const capturedAt = new Date();
         const workDate = getWorkDate(capturedAt);
+        const month = workDate.slice(0, 7);
 
         const extension = allowedTypes[detectedType.mime];
 
@@ -61,12 +90,11 @@ export const attendanceController = async (
 
         uploadedFileId = uploadedImage.fileId;
 
-        // Retain image for 60 days
         const expiresAt = new Date(
             capturedAt.getTime() + 60 * 24 * 60 * 60 * 1000,
         );
 
-        // Save attendance and ImageKit metadata
+        // Save attendance
         const attendance = await Attendance.findOneAndUpdate(
             {
                 employeeId,
@@ -96,9 +124,165 @@ export const attendanceController = async (
                 runValidators: true,
             },
         );
-        const countdownEndsAt = new Date(
-            attendance.checkIn!.getTime() + 8 * 60 * 60 * 1000
+
+        attendanceSaved = true;
+
+        // ----------------------------------
+        // MONTHLY SALARY CALCULATION
+        // ----------------------------------
+
+        // Fetch employee salary from existing collection
+        const employee = await Attendance.db
+            .collection("employees")
+            .findOne({
+                employeeId: employeeId.toUpperCase().trim(),
+                status: "active",
+            });
+
+        if (!employee) {
+            throw new Error("Active employee not found");
+        }
+
+        const monthlySalaryAmount = employee.employeeSalary;
+
+        if (
+            typeof monthlySalaryAmount !== "number" ||
+            !Number.isFinite(monthlySalaryAmount) ||
+            monthlySalaryAmount < 0
+        ) {
+            throw new Error("Invalid employee salary");
+        }
+
+        // Fetch admin deduction settings
+        const settings = await SalarySettings.findOne();
+
+        if (!settings) {
+            throw new Error("Salary settings not configured");
+        }
+
+        // Find or create monthly salary document
+        let monthlySalary = await MonthlySalary.findOneAndUpdate(
+            {
+                employeeId,
+                month,
+            },
+            {
+                $setOnInsert: {
+                    employeeId,
+                    month,
+                    monthlySalary: monthlySalaryAmount,
+                    graceDaysAllowed: settings.graceDaysAllowed,
+                    graceDaysUsed: 0,
+                    graceDates: [],
+                    totalLateDays: 0,
+                    totalDeductionAmount: 0,
+                    remainingSalary: monthlySalaryAmount,
+                    deductions: [],
+                },
+            },
+            {
+                upsert: true,
+                new: true,
+                setDefaultsOnInsert: true,
+            },
         );
+
+        if (!monthlySalary) {
+            throw new Error("Unable to create monthly salary");
+        }
+
+        // Prevent duplicate salary processing for the same day
+        const alreadyProcessed =
+            monthlySalary.graceDates.includes(workDate) ||
+            monthlySalary.deductions.some(
+                (item: any) => item.workDate === workDate,
+            );
+
+        if (!alreadyProcessed) {
+            const { time, minutes } = getOfficeTime(capturedAt);
+
+            const graceMinutes = timeToMinutes("10:20");
+
+            const isGraceTime =
+                minutes >= 600 && minutes <= graceMinutes;
+
+            // First three qualifying days are free
+            if (
+                isGraceTime &&
+                monthlySalary.graceDaysUsed <
+                    monthlySalary.graceDaysAllowed
+            ) {
+                monthlySalary.graceDaysUsed += 1;
+                monthlySalary.graceDates.push(workDate);
+
+                await monthlySalary.save();
+            } else {
+                // Arriving before 10 AM has no deduction
+                if (minutes < 600) {
+                    // No salary change
+                } else {
+                    // Get applicable deduction percentage
+                    const rule = settings.deductionPercentages.find(
+                        (item: any) => {
+                            return (
+                                minutes >= timeToMinutes(item.fromTime) &&
+                                minutes <= timeToMinutes(item.toTime)
+                            );
+                        },
+                    );
+
+                    // If grace days are exhausted, 10:00–10:20
+                    // receives the first 2% penalty.
+                    const percentage =
+                        rule?.percentage ??
+                        (isGraceTime ? 2 : 0);
+
+                    if (percentage > 0) {
+                        // Always calculate against original monthly salary
+                        const calculatedAmount = Math.round(
+                            (monthlySalary.monthlySalary * percentage) / 100,
+                        );
+
+                        // Never deduct more than remaining salary
+                        const remainingAmount = Math.max(
+                            0,
+                            monthlySalary.monthlySalary -
+                                monthlySalary.totalDeductionAmount,
+                        );
+
+                        const deductionAmount = Math.min(
+                            calculatedAmount,
+                            remainingAmount,
+                        );
+
+                        monthlySalary.totalLateDays += 1;
+
+                        monthlySalary.totalDeductionAmount +=
+                            deductionAmount;
+
+                        monthlySalary.remainingSalary = Math.max(
+                            0,
+                            monthlySalary.monthlySalary -
+                                monthlySalary.totalDeductionAmount,
+                        );
+
+                        monthlySalary.deductions.push({
+                            workDate,
+                            checkIn: capturedAt,
+                            percentage,
+                            amount: deductionAmount,
+                        });
+
+                        await monthlySalary.save();
+                    }
+                }
+            }
+        }
+
+        const countdownEndsAt = new Date(
+            attendance.checkIn!.getTime() + 8 * 60 * 60 * 1000,
+        );
+
         return res.status(201).json({
             success: true,
             message: "Attendance recorded successfully",
@@ -107,11 +291,27 @@ export const attendanceController = async (
                 workDate: attendance.workDate,
                 checkIn: attendance.checkIn,
                 attendanceImage: attendance.attendanceImage,
-                countdownEndsAt
+                countdownEndsAt,
+                salary: {
+                    monthlySalary: monthlySalary.monthlySalary,
+                    totalDeductionAmount:
+                        monthlySalary.totalDeductionAmount,
+                    remainingSalary: monthlySalary.remainingSalary,
+                    graceDaysAllowed:
+                        monthlySalary.graceDaysAllowed,
+                    graceDaysUsed: monthlySalary.graceDaysUsed,
+                    graceDaysRemaining: Math.max(
+                        0,
+                        monthlySalary.graceDaysAllowed -
+                            monthlySalary.graceDaysUsed,
+                    ),
+                },
             },
         });
+
     } catch (error) {
-        if (uploadedFileId) {
+        // Only delete uploaded image if attendance was NOT saved
+        if (uploadedFileId && !attendanceSaved) {
             try {
                 await imagekit.deleteFile(uploadedFileId);
             } catch (cleanupError) {

@@ -1,0 +1,47 @@
+
+import mongoose, { Schema } from "mongoose";
+
+const salarySettingsSchema = new Schema(
+  {
+    graceDaysAllowed: {
+      type: Number,
+      default: 3,
+    },
+
+    deductionPercentages: {
+      type: [
+        {
+          fromTime: {
+            type: String,
+            required: true,
+          },
+          toTime: {
+            type: String,
+            required: true,
+          },
+          percentage: {
+            type: Number,
+            required: true,
+            min: 0,
+            max: 100,
+          },
+        },
+      ],
+      default: [
+        { fromTime: "10:21", toTime: "10:59", percentage: 2 },
+        { fromTime: "11:00", toTime: "11:59", percentage: 5 },
+        { fromTime: "12:00", toTime: "12:59", percentage: 7 },
+        { fromTime: "13:00", toTime: "13:59", percentage: 10 },
+        { fromTime: "14:00", toTime: "14:59", percentage: 15 },
+        { fromTime: "15:00", toTime: "15:59", percentage: 20 },
+        { fromTime: "16:00", toTime: "17:59", percentage: 30 },
+        { fromTime: "18:00", toTime: "23:59", percentage: 100 },
+      ],
+    },
+  },
+  { timestamps: true }
+);
+
+export const SalarySettings =
+  mongoose.models.SalarySettings ||
+  mongoose.model("SalarySettings", salarySettingsSchema);
