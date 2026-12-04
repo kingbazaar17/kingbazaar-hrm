@@ -1,4 +1,4 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Model, Schema } from "mongoose";
 
 const monthlySalarySchema = new Schema(
   {
@@ -65,6 +65,10 @@ monthlySalarySchema.index(
   { unique: true }
 );
 
-export const MonthlySalary =
-  mongoose.models.MonthlySalary ||
-  mongoose.model("MonthlySalary", monthlySalarySchema);
+export type MonthlySalaryType = mongoose.InferSchemaType<
+  typeof monthlySalarySchema
+>;
+
+export const MonthlySalary: Model<MonthlySalaryType> =
+  (mongoose.models.MonthlySalary as Model<MonthlySalaryType>) ||
+  mongoose.model<MonthlySalaryType>("MonthlySalary", monthlySalarySchema);

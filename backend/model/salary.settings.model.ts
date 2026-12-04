@@ -1,5 +1,5 @@
 
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Model, mongo, Schema } from "mongoose";
 
 const salarySettingsSchema = new Schema(
   {
@@ -41,7 +41,7 @@ const salarySettingsSchema = new Schema(
   },
   { timestamps: true }
 );
-
-export const SalarySettings =
-  mongoose.models.SalarySettings ||
+export type SalarySettingsType = mongoose.InferSchemaType<typeof salarySettingsSchema>;
+export const SalarySettings : Model<SalarySettingsType> =
+  mongoose.models.SalarySettings as Model<SalarySettingsType> ||
   mongoose.model("SalarySettings", salarySettingsSchema);

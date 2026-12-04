@@ -7,6 +7,7 @@ import { fileTypeFromBuffer } from "file-type";
 import imagekit from "../utils/imagekit";
 import connectDB from "../utils/db";
 import { getWorkDate } from "../helpers/getWorkDate";
+import { initializeSalarySettings } from "../services/create.salary.settings";
 
 const getOfficeTime = (date: Date) => {
     const parts = new Intl.DateTimeFormat("en-GB", {
@@ -153,15 +154,15 @@ export const attendanceController = async (
             throw new Error("Invalid employee salary");
         }
 
+        initializeSalarySettings();
         // Fetch admin deduction settings
         const settings = await SalarySettings.findOne();
-
         if (!settings) {
             throw new Error("Salary settings not configured");
         }
 
         // Find or create monthly salary document
-        let monthlySalary = await MonthlySalary.findOneAndUpdate(
+        let monthlySalary  = await MonthlySalary.findOneAndUpdate(
             {
                 employeeId,
                 month,
