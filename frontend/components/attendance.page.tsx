@@ -24,7 +24,7 @@ export default function AttendancePage() {
         }
 
         const response = await fetch(
-          `${BACKEND_URL}/api/attendance/today/${session.user.employeeId}`
+          `${BACKEND_URL}/today/${session.user.employeeId}`
         );
 
         const result = await response.json();
