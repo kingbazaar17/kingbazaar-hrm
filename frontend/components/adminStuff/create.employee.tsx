@@ -1,7 +1,6 @@
 import { createEmployee } from "#/server/employee.signup"
 import React, { useState } from "react";
 import { employeeCategory } from "../../types/CategoryEnum";
-
 const CreateEmployee = () => {
   const [msg, setMsg] = useState<string>("");
   const [err, setErr] = useState<string>("");

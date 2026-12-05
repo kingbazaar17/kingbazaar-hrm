@@ -19,6 +19,7 @@ import { Route as EmployeeIndexRouteImport } from './routes/employee/index'
 import { Route as EmployeeLoginRouteImport } from './routes/employee/login'
 import { Route as SemiAdminIndexRouteImport } from './routes/semi-admin/index'
 import { Route as SemiAdminLoginRouteImport } from './routes/semi-admin/login'
+import { Route as AdminEmployeeEmployeeIdRouteImport } from './routes/admin/employee/$employeeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const SemiAdminLoginRoute = SemiAdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => SemiAdminRouteRoute,
 } as any)
+const AdminEmployeeEmployeeIdRoute = AdminEmployeeEmployeeIdRouteImport.update({
+  id: '/employee/$employeeId',
+  path: '/employee/$employeeId',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
+  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/employee': typeof EmployeeIndexRoute
   '/semi-admin': typeof SemiAdminIndexRoute
+  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
+  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/employee/'
     | '/semi-admin/'
+    | '/admin/employee/$employeeId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/employee/$employeeId'
   id:
     | '__root__'
     | '/'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/employee/'
     | '/semi-admin/'
+    | '/admin/employee/$employeeId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -220,17 +232,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SemiAdminLoginRouteImport
       parentRoute: typeof SemiAdminRouteRoute
     }
+    '/admin/employee/$employeeId': {
+      id: '/admin/employee/$employeeId'
+      path: '/employee/$employeeId'
+      fullPath: '/admin/employee/$employeeId'
+      preLoaderRoute: typeof AdminEmployeeEmployeeIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 
 interface AdminRouteRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminEmployeeEmployeeIdRoute: typeof AdminEmployeeEmployeeIdRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminEmployeeEmployeeIdRoute: AdminEmployeeEmployeeIdRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

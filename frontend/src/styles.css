@@ -23,7 +23,7 @@ body {
 }
 @font-face {
   font-family: "Oracle";
-  src: url("/public/abc_oracle.woff2");
+  src: url("/abc_oracle.woff2");
   font-display: swap;
   font-weight: 400;
 }

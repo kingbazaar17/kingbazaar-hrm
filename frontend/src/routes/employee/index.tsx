@@ -2,14 +2,10 @@ import { checkUserSession } from '#/server/user.session';
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import AttendancePage from '../../../components/attendance.page';
 import { LogoutButton } from '../../../components/logout.button';
-import AttendanceTimer from '../../../components/attendance.timer';
 import EmployeeProfile from '../../../components/employee.profile';
-
 export const Route = createFileRoute('/employee/')({
     beforeLoad: async () => {
         const session = await checkUserSession();
-        console.log("Session", session);
-
         if (!session.authenticated) {
             throw redirect({ to: "/employee/login" });
         }
@@ -27,11 +23,12 @@ export const Route = createFileRoute('/employee/')({
 })
 
 function RouteComponent() {
+    const {user} = Route.useRouteContext();
     return (
         <main>
             <AttendancePage />
             <EmployeeProfile />
-            <LogoutButton />
+            <LogoutButton user={user}/>
         </main>
     )
 }

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { checkUserSession } from "#/server/user.session";
-import { BACKEND_URL } from "../helpers/env.provider";
+import { VITE_BACKEND_URL } from "../helpers/env.provider";
 
 interface AttendanceData {
   checkIn: string;
@@ -34,7 +34,7 @@ export default function AttendanceTimer() {
         }
 
         const response = await fetch(
-          `${BACKEND_URL}/api/attendance/today/${session.user.employeeId}`
+          `${VITE_BACKEND_URL}/api/attendance/today/${session.user.employeeId}`
         );
 
         const result = await response.json();

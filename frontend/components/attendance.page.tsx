@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Camera from "./camera";
 import { checkUserSession } from "#/server/user.session";
-import { BACKEND_URL } from "../helpers/env.provider";
+import { VITE_BACKEND_URL } from "../helpers/env.provider";
 import AttendanceTimer from "./attendance.timer";
 
 export default function AttendancePage() {
@@ -24,7 +24,7 @@ export default function AttendancePage() {
         }
 
         const response = await fetch(
-          `${BACKEND_URL}/today/${session.user.employeeId}`
+          `${VITE_BACKEND_URL}/today/${session.user.employeeId}`
         );
 
         const result = await response.json();
@@ -78,7 +78,7 @@ export default function AttendancePage() {
       formData.append("employeeId", session.user.employeeId);
 
       const response = await fetch(
-        `${BACKEND_URL}/api/attendance/capture`,
+        `${VITE_BACKEND_URL}/api/attendance/capture`,
         {
           method: "POST",
           body: formData,

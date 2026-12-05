@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { checkUserSession } from "./user.session";
+import { BACKEND_URL } from "../../helpers/env.provider";
 export const employeeAttendanceLogout = createServerFn({
     method: "POST",
 })
@@ -27,7 +28,7 @@ export const employeeAttendanceLogout = createServerFn({
     }
 
     const response = await fetch(
-        `${process.env.BACKEND_URL}/employee/logout`,
+        `${BACKEND_URL}/employee/logout`,
         {
             method: "POST",
             headers: {

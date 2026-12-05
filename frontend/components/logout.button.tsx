@@ -2,11 +2,14 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LogoutCookie_clear } from "#/server/admin.logout";
-import { Route } from "../src/routes/employee";
 import { employeeAttendanceLogout } from "#/server/employee.attendance.logout";
-export function LogoutButton() {
+type LogoutButtonProps = {
+  user: {
+    role: "admin" | "semi_admin" | "employee";
+  };
+};
+export function LogoutButton({user} : LogoutButtonProps) {
   const navigate = useNavigate();
-  const { user } = Route.useRouteContext();
   const [emergency, setEmergency] = useState(false);
   const [emergencyReason, setEmergencyReason] = useState<string>("");
   const [loading, setLoading] = useState(false);

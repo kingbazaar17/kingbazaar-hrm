@@ -78,7 +78,7 @@ export default function EmployeeProfile() {
           COMPENSATION
         </h3>
 
-        <p className="break-words text-2xl font-semibold tracking-tight sm:text-3xl">
+        <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
           {new Intl.NumberFormat("en-IN", {
             style: "currency",
             currency: "INR",

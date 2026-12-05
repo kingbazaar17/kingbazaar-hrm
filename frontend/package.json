@@ -10,7 +10,7 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "admins" : "tsx scripts/create-admin.ts",
+    "admins": "tsx scripts/create-admin.ts",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check ."
@@ -25,6 +25,7 @@
     "argon2": "^0.45.1",
     "dotenv": "^18.0.9",
     "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.88.0",
     "mongoose": "^9.11.4",
     "nitro": "3.0.260610-beta",
     "react": "^19.2.0",

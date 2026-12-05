@@ -1,15 +1,21 @@
-// if not logged in redirect to admin/login
+import CreateEmployee from "./adminStuff/create.employee";
+import GetAllEmployeeList from "./adminStuff/get.all.employee.list";
+import { LogoutButton } from "./logout.button";
 
-import CreateEmployee from "./adminStuff/create.employee"
-import { LogoutButton } from "./logout.button"
-// this is admin ui
-const Admin = () => {
+type AdminProps = {
+user: {
+    role: "admin" | "semi_admin" | "employee";
+  };
+};
+
+const Admin = ({user }: AdminProps) => {
   return (
     <main>
-      <CreateEmployee/>
-      <LogoutButton/>
+      <CreateEmployee />
+      <GetAllEmployeeList/>
+      <LogoutButton user={user} />
     </main>
-  )
-}
+  );
+};
 
-export default Admin
+export default Admin;
