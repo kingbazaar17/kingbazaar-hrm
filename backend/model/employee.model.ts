@@ -3,6 +3,8 @@ import mongoose, { Schema, Model } from "mongoose";
 interface EmployeeType {
   employeeId: string;
   employeeSalary: number;
+  employeeName : string,
+  category : string,
   status: "active" | "pending" | "suspended";
 }
 
@@ -12,6 +14,9 @@ const EmployeeSchema = new Schema<EmployeeType>(
       type: String,
       trim: true,
       uppercase: true,
+    },
+    employeeName : {
+      type : String,
     },
     employeeSalary: {
       type: Number,

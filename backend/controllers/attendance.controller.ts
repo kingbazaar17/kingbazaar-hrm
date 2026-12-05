@@ -1,7 +1,7 @@
 
 import type { Request, Response } from "express";
 import { Attendance } from "../model/attendance.model";
-import { MonthlySalary } from "../model/monthly.salary"; 
+import { MonthlySalary } from "../model/monthly.salary.model"; 
 import { SalarySettings } from "../model/salary.settings.model"; 
 import { fileTypeFromBuffer } from "file-type";
 import imagekit from "../utils/imagekit";
@@ -28,7 +28,7 @@ const getOfficeTime = (date: Date) => {
 
 const timeToMinutes = (time: string) => {
     const [hour, minute] = time.split(":").map(Number);
-    return hour * 60 + minute;
+    return hour! * 60 + minute!;
 };
 
 export const attendanceController = async (

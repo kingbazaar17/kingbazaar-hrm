@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { attendanceController } from "../controllers/attendance.controller";
+import { upload } from "../utils/multer";
+import { getTodayAttendance } from "../controllers/get.today.attendance";
+import { employeeAttendanceLogoutController } from "../controllers/employee.logout.controller";
+import { getMonthlySalaries } from "../controllers/get.monthly.salaries";
+import { getAllEmployees } from "../controllers/get.all.employees";
+import { getEmployeeById } from "../controllers/get.employee.by.id.controller";
+const router = Router();
+export const attendanceRoute = router.post("/capture", upload.single("photo"), attendanceController);
+export const getTodayAttendanceRoute = router.get("/today/:employeeId", getTodayAttendance);
+export const employeeLogoutRoute = router.post("/employee/logout", employeeAttendanceLogoutController);
+export const getMonthlySalariesRoute = router.get("/api/admin/monthly-salaries", getMonthlySalaries);
+export const getAllEmployeesRoute = router.get("/api/admin/get-all-employees-list", getAllEmployees);
+export const getEmployeeByIdRoute = router.get("/api/admin/get-employee/:employeeId", getEmployeeById);
