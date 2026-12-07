@@ -47,7 +47,6 @@ export const attendanceController = async (
                 message: "Attendance photo is required",
             });
         }
-
         const { employeeId } = req.body;
 
         if (!employeeId || typeof employeeId !== "string") {

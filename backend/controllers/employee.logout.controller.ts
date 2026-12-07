@@ -5,7 +5,7 @@ import { Attendance } from "../model/attendance.model";
 import { calculateWorkingDuration } from "../utils/working.duration";
 import mongoose from "mongoose";
 type Logout = {
-    logoutType: "emergency" | undefined | "normal" |"early",
+    logoutType: "emergency" | undefined | "normal" | "early",
     employeeId: string,
     emergencyReason: string,
 
@@ -38,7 +38,13 @@ export const employeeAttendanceLogoutController = async (
             employeeId,
             workDate,
         });
-
+        if (!attendance || !attendance.attendanceImage?.length) {
+            return res.status(200).json({
+                success: true,
+                message: "No attendance captured. Logout allowed.",
+                attendanceStatus: "not_started",
+            });
+        }
         if (!attendance || !attendance.checkIn) {
             return res.status(404).json({
                 success: false,
@@ -88,16 +94,16 @@ export const employeeAttendanceLogoutController = async (
         });
 
     } catch (error) {
-    console.error("Attendance logout error:", error);
+        console.error("Attendance logout error:", error);
 
-    if (error instanceof mongoose.Error.ValidationError) {
-        console.error("Validation errors:", error.errors);
+        if (error instanceof mongoose.Error.ValidationError) {
+            console.error("Validation errors:", error.errors);
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to record logout",
+            error: error instanceof Error ? error.message : "Unknown error",
+        });
     }
-
-    return res.status(500).json({
-        success: false,
-        message: "Unable to record logout",
-        error: error instanceof Error ? error.message : "Unknown error",
-    });
-}
 };
