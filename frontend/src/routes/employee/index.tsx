@@ -6,7 +6,8 @@ import EmployeeProfile from '../../../components/employee.profile';
 export const Route = createFileRoute('/employee/')({
     beforeLoad: async () => {
         const session = await checkUserSession();
-        if (!session.authenticated) {
+        if (!session.authenticated)
+        {
             throw redirect({ to: "/employee/login" });
         }
         if (session.user.role === "admin") {

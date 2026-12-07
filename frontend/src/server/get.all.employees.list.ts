@@ -14,13 +14,12 @@ export const getAllEmployeesFn = createServerFn({
       },
     }
   );
-
   if (!response.ok) {
     throw new Error("Failed to fetch employees");
   }
-
   const result = await response.json();
-console.log(result.data);
+  console.log("Result in get all employees list", result);
+  console.log(result.data);
 
   return result.data;
 });

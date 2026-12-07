@@ -28,7 +28,8 @@ export default function CameraGuard() {
 
   if (status === "checking") {
     return (
-      <div className="flex dark:text-white  min-h-screen items-center justify-center text-2xl tracking-wide font-semibold absolute inset-0 not-dark:bg-white dark:bg-neutral-800  max-h-screen text-center">
+      <div className="flex dark:text-white  min-h-screen items-center justify-center text-2xl tracking-wide 
+      font-semibold absolute inset-0 not-dark:bg-white dark:bg-neutral-800  max-h-screen text-center z-999">
         Checking device compatibility...
       </div>
     );

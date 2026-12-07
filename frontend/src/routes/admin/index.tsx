@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import Admin from '../../../components/admin';
 import { checkUserSession } from '#/server/user.session';
+import { getAllEmployeesFn } from '#/server/get.all.employees.list';
 
 export const Route = createFileRoute('/admin/')({
   beforeLoad :  async () =>{
@@ -9,13 +10,18 @@ export const Route = createFileRoute('/admin/')({
     {
       throw redirect({to : "/admin/login"})
     }
-    if(session.user.role === "admin")
-    {
-      throw redirect({to : "/admin"});
-    }
     if(session.user.role === "employee")
     {
       throw redirect({to : "/employee"});
+    }
+    if(session.user.role === "semi_admin")
+    {
+      throw redirect({to : "/semi-admin"});
+    }
+    const employees = await getAllEmployeesFn();
+    return {
+      user : session.user,
+      employees,
     }
   },
   component: RouteComponent,
