@@ -7,15 +7,14 @@ import {
   redirect,
 } from "@tanstack/react-router";
 import { useState } from "react";
-import type { AdminLoginInput } from "../../../types/UserType";
-
+import type { AdminLoginInput } from "../../../types/UserType";  
 export const Route = createFileRoute("/admin/login")({
-  beforeLoad: async () => {
-    const session = await checkUserSession();
-
-    if (session.authenticated) {
-      throw redirect({ to: "/admin" });
-    }
+  beforeLoad : async () =>{
+   const session = await checkUserSession();
+   if(session.authenticated)
+   {
+    throw redirect({to : "/admin"})
+   }
   },
   component: RouteComponent,
 });

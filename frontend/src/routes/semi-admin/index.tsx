@@ -16,10 +16,14 @@ export const Route = createFileRoute('/semi-admin/')({
         {
             throw redirect({to : "/employee"});
         }
+        return {
+            user : session.user
+        }
     },
     component: RouteComponent,
 })
 
 function RouteComponent() {
-    return <LogoutButton/>
+    const {user} = Route.useRouteContext();
+    return <LogoutButton user={user}/>
 }
