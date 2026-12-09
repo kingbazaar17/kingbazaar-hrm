@@ -1,8 +1,12 @@
 
 import mongoose, { Model, mongo, Schema } from "mongoose";
 
-const salarySettingsSchema = new Schema(
+const salarySettingsSchema = new Schema(  
   {
+    absentDayDeduction : {
+      type : Number,
+      default : 0, // this will be applied only for absent employees
+    },
     graceDaysAllowed: {
       type: Number,
       default: 3,

@@ -8,6 +8,7 @@ import imagekit from "../utils/imagekit";
 import connectDB from "../utils/db";
 import { getWorkDate } from "../helpers/getWorkDate";
 import { initializeSalarySettings } from "../services/create.salary.settings";
+import { calculateWorkingDays } from "../helpers/calculateWorkDays";
 
 const getOfficeTime = (date: Date) => {
     const parts = new Intl.DateTimeFormat("en-GB", {
@@ -74,8 +75,18 @@ export const attendanceController = async (
 
         const capturedAt = new Date();
         const workDate = getWorkDate(capturedAt);
+        const holidays : string[]= [];
         const month = workDate.slice(0, 7);
-
+        const [year, monthNumber] = month.split("-").map(Number);
+        const {workingDays} = calculateWorkingDays(
+            year!,
+            monthNumber!,
+            holidays,
+        );
+        if(workingDays <= 0)
+        {
+            throw new Error("No working days available for this month");
+        }
         const extension = allowedTypes[detectedType.mime];
 
         const fileName = `attendance-${employeeId}-${capturedAt.getTime()}.${extension}`;
@@ -159,7 +170,7 @@ export const attendanceController = async (
         if (!settings) {
             throw new Error("Salary settings not configured");
         }
-
+        const dailySalary = Number((monthlySalaryAmount / workingDays).toFixed(2));
         // Find or create monthly salary document
         let monthlySalary  = await MonthlySalary.findOneAndUpdate(
             {
@@ -170,6 +181,8 @@ export const attendanceController = async (
                 $setOnInsert: {
                     employeeId,
                     month,
+                    dailySalary,
+                    totalWorkingDays : workingDays,
                     monthlySalary: monthlySalaryAmount,
                     graceDaysAllowed: settings.graceDaysAllowed,
                     graceDaysUsed: 0,
@@ -240,7 +253,7 @@ export const attendanceController = async (
                     if (percentage > 0) {
                         // Always calculate against original monthly salary
                         const calculatedAmount = Math.round(
-                            (monthlySalary.monthlySalary * percentage) / 100,
+                            (monthlySalary.dailySalary * percentage) / 100,
                         );
 
                         // Never deduct more than remaining salary

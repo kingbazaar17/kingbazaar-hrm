@@ -6,6 +6,9 @@ import { employeeAttendanceLogoutController } from "../controllers/employee.logo
 import { getMonthlySalaries } from "../controllers/get.monthly.salaries";
 import { getAllEmployees } from "../controllers/get.all.employees";
 import { getEmployeeById } from "../controllers/get.employee.by.id.controller";
+import { getEmployeeAttendanceController } from "../controllers/get.employee.attendance.controller";
+import { getEmployeeMonthlySalaryController } from "../controllers/get.employee.monthly.salary";
+import { getWorkingDaysController } from "../controllers/get.working.days.controller";
 const router = Router();
 export const attendanceRoute = router.post("/capture", upload.single("photo"), attendanceController);
 export const getTodayAttendanceRoute = router.get("/today/:employeeId", getTodayAttendance);
@@ -13,3 +16,6 @@ export const employeeLogoutRoute = router.post("/employee/logout", employeeAtten
 export const getMonthlySalariesRoute = router.get("/api/admin/monthly-salaries", getMonthlySalaries);
 export const getAllEmployeesRoute = router.get("/api/admin/get-all-employees-list", getAllEmployees);
 export const getEmployeeByIdRoute = router.get("/api/admin/get-employee/:employeeId", getEmployeeById);
+export const getEmployeeAttendanceRoute = router.get("/api/admin/get-employee-attendance/:employeeId", getEmployeeAttendanceController,);
+export const getEmployeeMonthlySalaryRoute = router.get("/api/admin/get-employee-monthly-salary/:employeeId",getEmployeeMonthlySalaryController);
+export const getEmployeeWorkingDaysRoute = router.get("/get-working-days/:month",getWorkingDaysController);

@@ -1,3 +1,4 @@
+
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 import { connectDB } from "#/db/mongodb";
@@ -5,6 +6,8 @@ import EmployeeModel from "#/models/employee.model";
 import AdminModel from "#/models/admin.model";
 import { verifyAccessToken } from "#/lib/auth/jwt";
 import { ACCESS_COOKIE } from "../../helpers/access.cookie";
+import { BACKEND_URL } from "../../helpers/env.provider";
+
 export const checkUserSession = createServerFn({ method: "GET" })
   .handler(async () => {
     const token = getCookie(ACCESS_COOKIE);
@@ -42,32 +45,82 @@ export const checkUserSession = createServerFn({ method: "GET" })
       };
     }
 
-    // Otherwise check employee
+    // Check employee
     const employee = await EmployeeModel.findOne({
       _id,
       status: "active",
     })
-      .select("_id employeeName employeeId category status employeeSalary presence createdAt updatedAt")
+      .select(
+        "_id employeeName employeeId category status employeeSalary presence createdAt updatedAt"
+      )
       .lean();
 
-    if (employee) {
-      return {
-        authenticated: true as const,
-        accountType: "employee" as const,
-        user: {
-          _id: employee._id.toString(),
-          employeeName: employee.employeeName,
-          employeeId: employee.employeeId,
-          employeeSalary : employee.employeeSalary,
-          presence : employee.presence,
-          status : employee.status,
-          category: employee.category,
-          createdAt : employee.createdAt,
-          updatedAt : employee.updatedAt,
-          role: "employee" as const,
-        },
-      };
+    if (!employee) {
+      return { authenticated: false as const };
     }
 
-    return { authenticated: false as const };
+    // Current month (Asia/Kolkata)
+    const currentMonth = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+    }).format(new Date());
+
+    // Default salary values
+    let dailySalary: number | null = null;
+    let totalWorkingDays: number | null = null;
+    let remainingSalary: number | null = null;
+
+    // Fetch salary from Express backend
+    try {
+      const salaryResponse = await fetch(
+        `${BACKEND_URL}/api/admin/get-employee-monthly-salary/${encodeURIComponent(employee.employeeId!)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          signal: AbortSignal.timeout(5000),
+        }
+      );
+
+      if (salaryResponse.ok) {
+        const salaryData = await salaryResponse.json();
+
+        if (salaryData?.success && Array.isArray(salaryData.salaries)) {
+          const currentSalary = salaryData.salaries.find(
+            (salary: { month: string }) =>
+              salary.month === currentMonth
+          );
+
+          if (currentSalary) {
+            dailySalary = currentSalary.dailySalary ?? null;
+            totalWorkingDays = currentSalary.totalWorkingDays ?? null;
+            remainingSalary = currentSalary.remainingSalary ?? null;
+          }
+        }
+      }
+    } catch (error) {
+      console.error("Employee salary fetch failed:", error);
+    }
+
+    return {
+      authenticated: true as const,
+      accountType: "employee" as const,
+      user: {
+        _id: employee._id.toString(),
+        employeeName: employee.employeeName,
+        employeeId: employee.employeeId,
+        employeeSalary: employee.employeeSalary,
+        dailySalary,
+        totalWorkingDays,
+        remainingSalary,
+        presence: employee.presence,
+        status: employee.status,
+        category: employee.category,
+        createdAt: employee.createdAt,
+        updatedAt: employee.updatedAt,
+        role: "employee" as const,
+      },
+    };
   });

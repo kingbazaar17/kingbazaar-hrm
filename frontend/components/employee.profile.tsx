@@ -1,11 +1,12 @@
 
+import { formatCurrency } from "#/helpers/formatCurrency";
 import { Route as EmployeeRoute } from "../src/routes/employee";
 
 export default function EmployeeProfile() {
   const { user } = EmployeeRoute.useRouteContext();
   if (user.role !== "employee") {
     return null;
-}
+  }
 
   const formatDate = (date: string | Date) =>
     new Date(date).toLocaleDateString("en-IN", {
@@ -74,24 +75,37 @@ export default function EmployeeProfile() {
 
         <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
 
-        <h3 className="mb-4 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
-          COMPENSATION
-        </h3>
-
-        <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
-          {new Intl.NumberFormat("en-IN", {
-            style: "currency",
-            currency: "INR",
-            maximumFractionDigits: 0,
-          }).format(user.employeeSalary)}
-        </p>
-
-        <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">
-          Monthly salary
-        </p>
-
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">
+              Monthly salary
+            </p>
+            <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
+              {
+                formatCurrency(user.employeeSalary as number)
+              }
+            </p>
+          </div>
+          <div>
+            <h3 className="mb-4 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
+              Daily Salary
+            </h3>
+            <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
+              {
+                formatCurrency(user.dailySalary as number)
+              }
+            </p>
+          </div>
+        </div>
+        <div className="mt-3">
+          <h2 className="mb-4 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">Remaining Salary</h2>
+          <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
+            {
+              formatCurrency(user.remainingSalary as number)
+            }
+          </p>
+        </div>
         <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
-
         <h3 className="mb-5 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
           ACCOUNT ACTIVITY
         </h3>

@@ -17,7 +17,15 @@ const monthlySalarySchema = new Schema(
       type: Number,
       required: true,
     },
-
+    dailySalary: {
+      type: Number,
+      required: true,
+    },
+    totalWorkingDays: {
+      type: Number,
+      required: true,
+      default : 0,
+    },  // days in month excluding sundays - totalLateDays
     graceDaysAllowed: {
       type: Number,
       default: 3,

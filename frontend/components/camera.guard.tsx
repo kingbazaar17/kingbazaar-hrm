@@ -1,8 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Outlet } from "@tanstack/react-router";
 import { checkCamera } from "../helpers/check.camera";
-
 export default function CameraGuard() {
   const [status, setStatus] = useState<
     "checking" | "available" | "unavailable"
@@ -37,7 +35,7 @@ export default function CameraGuard() {
 
   if (status === "unavailable") {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6 absolute inset-0 bg-neutral-800">
+      <div className="flex min-h-screen max-h-fit items-center justify-center p-6 absolute inset-0 bg-neutral-800 z-999">
         <div className="max-w-md text-center">
           <h1 className="text-2xl font-semibold">
             Camera Required
@@ -56,7 +54,7 @@ export default function CameraGuard() {
             }}
             className="mt-5 rounded-lg bg-black px-5 py-2.5 text-white"
           >
-            Retry
+            Retry, if not working allow the permission manually
           </button>
         </div>
       </div>
