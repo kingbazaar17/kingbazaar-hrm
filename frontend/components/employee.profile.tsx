@@ -23,10 +23,10 @@ export default function EmployeeProfile() {
     .toUpperCase();
 
   return (
-    <section className="w-full max-w-3xl space-y-6 text-neutral-900 dark:text-neutral-100">
 
+    <section className="w-full max-w-3xl space-y-6 text-neutral-900 dark:text-neutral-100">
       <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl tracking-tight">
           My Profile
         </h1>
         <span className="text-xs tracking-widest text-neutral-400 dark:text-neutral-500">
@@ -37,12 +37,12 @@ export default function EmployeeProfile() {
       <div className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950 sm:p-8">
 
         <div className="flex items-center gap-4 sm:gap-5">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-xl font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 sm:size-16">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-xl text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 sm:size-16">
             {initials}
           </div>
 
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold tracking-tight sm:text-xl">
+            <h2 className="truncate text-lg tracking-tight sm:text-xl">
               {user.employeeName}
             </h2>
 
@@ -54,7 +54,6 @@ export default function EmployeeProfile() {
               <span className="rounded-full bg-neutral-100 px-3 py-1 capitalize text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
                 {user.status}
               </span>
-
               <span className="text-neutral-500 dark:text-neutral-400">
                 {user.presence}
               </span>
@@ -64,7 +63,7 @@ export default function EmployeeProfile() {
 
         <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
 
-        <h3 className="mb-5 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
+        <h3 className="mb-5 text-xs tracking-widest text-neutral-400 dark:text-neutral-500">
           EMPLOYEE INFORMATION
         </h3>
 
@@ -75,38 +74,73 @@ export default function EmployeeProfile() {
 
         <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
 
-        <div className="flex items-center justify-between">
+        <h3 className="mb-5 text-xs tracking-widest text-neutral-400 dark:text-neutral-500">
+          SALARY OVERVIEW
+        </h3>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">
-              Monthly salary
+            <p className="text-sm text-neutral-400 dark:text-neutral-500">
+              Monthly Salary
             </p>
-            <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
-              {
-                formatCurrency(user.employeeSalary as number)
-              }
+            <p className="mt-1 text-2xl tracking-tight">
+              {formatCurrency(user.employeeSalary as number)}
             </p>
           </div>
+
           <div>
-            <h3 className="mb-4 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
+            <p className="text-sm text-neutral-400 dark:text-neutral-500">
               Daily Salary
-            </h3>
-            <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
-              {
-                formatCurrency(user.dailySalary as number)
-              }
+            </p>
+            <p className="mt-1 text-2xl tracking-tight">
+              {formatCurrency(user.dailySalary as number)}
             </p>
           </div>
         </div>
-        <div className="mt-3">
-          <h2 className="mb-4 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">Remaining Salary</h2>
-          <p className="wrap-break-word text-2xl font-semibold tracking-tight sm:text-3xl">
-            {
-              formatCurrency(user.remainingSalary as number)
-            }
+
+        <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
+
+        <div className="space-y-5">
+          <div>
+            <p className="text-sm text-neutral-400 dark:text-neutral-500">
+              Net Payable Salary
+            </p>
+            <p className="mt-1 text-3xl tracking-tight text-green-600 dark:text-green-500">
+              {formatCurrency(user.remainingSalary as number)}
+            </p>
+            <p className="mt-1 text-xs text-neutral-400 dark:text-neutral-500">
+              Earned salary after attendance and late deductions
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm text-neutral-400 dark:text-neutral-500">
+                Total Late Deductions
+              </p>
+              <p className="mt-1 text-xl tracking-tight text-red-600 dark:text-red-500">
+                −{formatCurrency(user.totalDeductionAmount as number)}
+              </p>
+            </div>
+
+            <div className="text-right">
+              <p className="text-sm text-neutral-400 dark:text-neutral-500">
+                Payable Before Deductions
+              </p>
+              <p className="mt-1 text-xl tracking-tight text-green-600 dark:text-green-500">
+                {formatCurrency(user.payableSalary as number)}
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-neutral-400 dark:text-neutral-500">
+            Payable salary increases as additional working days are recorded.
           </p>
         </div>
+
         <div className="my-7 border-t border-neutral-100 dark:border-neutral-800" />
-        <h3 className="mb-5 text-xs font-semibold tracking-widest text-neutral-400 dark:text-neutral-500">
+
+        <h3 className="mb-5 text-xs tracking-widest text-neutral-400 dark:text-neutral-500">
           ACCOUNT ACTIVITY
         </h3>
 
@@ -120,6 +154,7 @@ export default function EmployeeProfile() {
         KINGBAZAR · EMPLOYEE PORTAL
       </p>
     </section>
+
   );
 }
 

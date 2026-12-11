@@ -3,7 +3,7 @@
 
 * {
   box-sizing: border-box;
-  font-family: "Oracle";
+  font-family: sans-serif, -apple-system;
   touch-action: pan-x pan-y ;
 }
 html,
@@ -20,14 +20,4 @@ body {
 }
 @utility interactive-button{
   @apply w-full rounded-xl cursor-pointer bg-blue-600 px-4 py-3 text-sm font-medium text-white  transition hover:bg-blue-700 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
-}
-@font-face {
-  font-family: "Oracle";
-  src: url("/abc_oracle.woff2");
-  font-display: swap;
-  font-weight: 400;
-}
-
-@theme {
-  --font-oracle : "Orcale", serif,
 }

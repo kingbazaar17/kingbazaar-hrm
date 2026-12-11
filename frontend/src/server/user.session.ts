@@ -70,7 +70,9 @@ export const checkUserSession = createServerFn({ method: "GET" })
     let dailySalary: number | null = null;
     let totalWorkingDays: number | null = null;
     let remainingSalary: number | null = null;
-
+    let totalDeductionAmount : number | null = null;
+    let payableSalary : number | null = null;
+    let daysWorked : number | null = null;
     // Fetch salary from Express backend
     try {
       const salaryResponse = await fetch(
@@ -97,6 +99,9 @@ export const checkUserSession = createServerFn({ method: "GET" })
             dailySalary = currentSalary.dailySalary ?? null;
             totalWorkingDays = currentSalary.totalWorkingDays ?? null;
             remainingSalary = currentSalary.remainingSalary ?? null;
+            totalDeductionAmount = currentSalary.totalDeductionAmount ?? null;
+            payableSalary = currentSalary.payableSalary ?? null;
+            daysWorked = currentSalary.daysWorked ?? null;
           }
         }
       }
@@ -114,7 +119,10 @@ export const checkUserSession = createServerFn({ method: "GET" })
         employeeSalary: employee.employeeSalary,
         dailySalary,
         totalWorkingDays,
+        daysWorked,
         remainingSalary,
+        payableSalary,
+        totalDeductionAmount,
         presence: employee.presence,
         status: employee.status,
         category: employee.category,

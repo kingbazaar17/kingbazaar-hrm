@@ -1,15 +1,14 @@
 
 import type { Request, Response } from "express";
 import { Attendance } from "../model/attendance.model";
-import { MonthlySalary } from "../model/monthly.salary.model"; 
-import { SalarySettings } from "../model/salary.settings.model"; 
+import { MonthlySalary } from "../model/monthly.salary.model";
+import { SalarySettings } from "../model/salary.settings.model";
 import { fileTypeFromBuffer } from "file-type";
 import imagekit from "../utils/imagekit";
 import connectDB from "../utils/db";
 import { getWorkDate } from "../helpers/getWorkDate";
 import { initializeSalarySettings } from "../services/create.salary.settings";
 import { calculateWorkingDays } from "../helpers/calculateWorkDays";
-
 const getOfficeTime = (date: Date) => {
     const parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Kolkata",
@@ -75,16 +74,15 @@ export const attendanceController = async (
 
         const capturedAt = new Date();
         const workDate = getWorkDate(capturedAt);
-        const holidays : string[]= [];
+        const holidays: string[] = [];
         const month = workDate.slice(0, 7);
         const [year, monthNumber] = month.split("-").map(Number);
-        const {workingDays} = calculateWorkingDays(
+        const { workingDays } = calculateWorkingDays(
             year!,
             monthNumber!,
             holidays,
         );
-        if(workingDays <= 0)
-        {
+        if (workingDays <= 0) {
             throw new Error("No working days available for this month");
         }
         const extension = allowedTypes[detectedType.mime];
@@ -164,7 +162,7 @@ export const attendanceController = async (
             throw new Error("Invalid employee salary");
         }
 
-        initializeSalarySettings();
+        await initializeSalarySettings();
         // Fetch admin deduction settings
         const settings = await SalarySettings.findOne();
         if (!settings) {
@@ -172,7 +170,21 @@ export const attendanceController = async (
         }
         const dailySalary = Number((monthlySalaryAmount / workingDays).toFixed(2));
         // Find or create monthly salary document
-        let monthlySalary  = await MonthlySalary.findOneAndUpdate(
+        const attendanceCount = await Attendance.countDocuments({
+            employeeId,
+            workDate: {
+                $gte: `${month}-01`,
+                $lte: `${month}-31`,
+            },
+            status: "present",
+            $expr: {
+                $ne: [
+                    { $dayOfWeek: { $dateFromString: { dateString: "$workDate" } } },
+                    1,
+                ],
+            },
+        });
+        let monthlySalary = await MonthlySalary.findOneAndUpdate(
             {
                 employeeId,
                 month,
@@ -182,7 +194,8 @@ export const attendanceController = async (
                     employeeId,
                     month,
                     dailySalary,
-                    totalWorkingDays : workingDays,
+                    daysWorked: 0,
+                    totalWorkingDays: workingDays,
                     monthlySalary: monthlySalaryAmount,
                     graceDaysAllowed: settings.graceDaysAllowed,
                     graceDaysUsed: 0,
@@ -203,7 +216,13 @@ export const attendanceController = async (
         if (!monthlySalary) {
             throw new Error("Unable to create monthly salary");
         }
-
+        monthlySalary.daysWorked = Math.min(
+            attendanceCount,
+            monthlySalary.totalWorkingDays
+        ); // daysWorkedCalculation
+        monthlySalary.payableSalary = Math.round(monthlySalary.dailySalary * monthlySalary.daysWorked * 100) / 100;
+        monthlySalary.remainingSalary = Math.max(0, monthlySalary.payableSalary -monthlySalary.totalDeductionAmount);
+        await monthlySalary.save();
         // Prevent duplicate salary processing for the same day
         const alreadyProcessed =
             monthlySalary.graceDates.includes(workDate) ||
@@ -223,7 +242,7 @@ export const attendanceController = async (
             if (
                 isGraceTime &&
                 monthlySalary.graceDaysUsed <
-                    monthlySalary.graceDaysAllowed
+                monthlySalary.graceDaysAllowed
             ) {
                 monthlySalary.graceDaysUsed += 1;
                 monthlySalary.graceDates.push(workDate);
@@ -248,7 +267,7 @@ export const attendanceController = async (
                     // receives the first 2% penalty.
                     const percentage =
                         rule?.percentage ??
-                        (isGraceTime ? 2 : 0);
+                        (isGraceTime ? 2 : 0); // need it 
 
                     if (percentage > 0) {
                         // Always calculate against original monthly salary
@@ -259,8 +278,8 @@ export const attendanceController = async (
                         // Never deduct more than remaining salary
                         const remainingAmount = Math.max(
                             0,
-                            monthlySalary.monthlySalary -
-                                monthlySalary.totalDeductionAmount,
+                            monthlySalary.payableSalary -
+                            monthlySalary.totalDeductionAmount,
                         );
 
                         const deductionAmount = Math.min(
@@ -275,8 +294,8 @@ export const attendanceController = async (
 
                         monthlySalary.remainingSalary = Math.max(
                             0,
-                            monthlySalary.monthlySalary -
-                                monthlySalary.totalDeductionAmount,
+                            monthlySalary.payableSalary -
+                            monthlySalary.totalDeductionAmount,
                         );
 
                         monthlySalary.deductions.push({
@@ -307,16 +326,17 @@ export const attendanceController = async (
                 countdownEndsAt,
                 salary: {
                     monthlySalary: monthlySalary.monthlySalary,
-                    totalDeductionAmount:
-                        monthlySalary.totalDeductionAmount,
+                    totalDeductionAmount: monthlySalary.totalDeductionAmount,
                     remainingSalary: monthlySalary.remainingSalary,
-                    graceDaysAllowed:
-                        monthlySalary.graceDaysAllowed,
+                    graceDaysAllowed:monthlySalary.graceDaysAllowed,
+                    daysWorked : monthlySalary.daysWorked,
+                    totalWorkingDays : monthlySalary.totalWorkingDays,
+                    payableSalary : monthlySalary.payableSalary,
                     graceDaysUsed: monthlySalary.graceDaysUsed,
                     graceDaysRemaining: Math.max(
                         0,
                         monthlySalary.graceDaysAllowed -
-                            monthlySalary.graceDaysUsed,
+                        monthlySalary.graceDaysUsed,
                     ),
                 },
             },
