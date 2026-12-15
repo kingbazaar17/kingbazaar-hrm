@@ -14,12 +14,18 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as EmployeeRouteRouteImport } from './routes/employee/route'
 import { Route as SemiAdminRouteRouteImport } from './routes/semi-admin/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminEmpMonthlyRouteRouteImport } from './routes/admin/emp-monthly/route'
+import { Route as AdminEmployeeRouteImport } from './routes/admin/employee'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as EmployeeIndexRouteImport } from './routes/employee/index'
 import { Route as EmployeeLoginRouteImport } from './routes/employee/login'
+import { Route as EmployeeSalaryRouteImport } from './routes/employee/salary'
 import { Route as SemiAdminIndexRouteImport } from './routes/semi-admin/index'
 import { Route as SemiAdminLoginRouteImport } from './routes/semi-admin/login'
-import { Route as AdminEmployeeEmployeeIdRouteImport } from './routes/admin/employee/$employeeId'
+import { Route as AdminEmpMonthlyIndexRouteImport } from './routes/admin/emp-monthly/index'
+import { Route as AdminEmpMonthlyEmpIdRouteImport } from './routes/admin/emp-monthly/$empId'
+import { Route as AdminEmployeeIndexRouteImport } from './routes/admin/employee/index'
+import { Route as AdminEmployeeEmployeeIdIndexRouteImport } from './routes/admin/employee/$employeeId/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +52,16 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminEmpMonthlyRouteRoute = AdminEmpMonthlyRouteRouteImport.update({
+  id: '/emp-monthly',
+  path: '/emp-monthly',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEmployeeRoute = AdminEmployeeRouteImport.update({
+  id: '/employee',
+  path: '/employee',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -61,6 +77,11 @@ const EmployeeLoginRoute = EmployeeLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => EmployeeRouteRoute,
 } as any)
+const EmployeeSalaryRoute = EmployeeSalaryRouteImport.update({
+  id: '/salary',
+  path: '/salary',
+  getParentRoute: () => EmployeeRouteRoute,
+} as any)
 const SemiAdminIndexRoute = SemiAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -71,34 +92,60 @@ const SemiAdminLoginRoute = SemiAdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => SemiAdminRouteRoute,
 } as any)
-const AdminEmployeeEmployeeIdRoute = AdminEmployeeEmployeeIdRouteImport.update({
-  id: '/employee/$employeeId',
-  path: '/employee/$employeeId',
-  getParentRoute: () => AdminRouteRoute,
+const AdminEmpMonthlyIndexRoute = AdminEmpMonthlyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminEmpMonthlyRouteRoute,
 } as any)
+const AdminEmpMonthlyEmpIdRoute = AdminEmpMonthlyEmpIdRouteImport.update({
+  id: '/$empId',
+  path: '/$empId',
+  getParentRoute: () => AdminEmpMonthlyRouteRoute,
+} as any)
+const AdminEmployeeIndexRoute = AdminEmployeeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminEmployeeRoute,
+} as any)
+const AdminEmployeeEmployeeIdIndexRoute =
+  AdminEmployeeEmployeeIdIndexRouteImport.update({
+    id: '/$employeeId/',
+    path: '/$employeeId/',
+    getParentRoute: () => AdminEmployeeRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
+  '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
+  '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
+  '/employee/salary': typeof EmployeeSalaryRoute
   '/semi-admin/login': typeof SemiAdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
-  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
+  '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/emp-monthly/': typeof AdminEmpMonthlyIndexRoute
+  '/admin/employee/': typeof AdminEmployeeIndexRoute
+  '/admin/employee/$employeeId/': typeof AdminEmployeeEmployeeIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
+  '/employee/salary': typeof EmployeeSalaryRoute
   '/semi-admin/login': typeof SemiAdminLoginRoute
   '/admin': typeof AdminIndexRoute
   '/employee': typeof EmployeeIndexRoute
   '/semi-admin': typeof SemiAdminIndexRoute
-  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
+  '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/emp-monthly': typeof AdminEmpMonthlyIndexRoute
+  '/admin/employee': typeof AdminEmployeeIndexRoute
+  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,13 +153,19 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
+  '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
+  '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
+  '/employee/salary': typeof EmployeeSalaryRoute
   '/semi-admin/login': typeof SemiAdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
-  '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdRoute
+  '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/emp-monthly/': typeof AdminEmpMonthlyIndexRoute
+  '/admin/employee/': typeof AdminEmployeeIndexRoute
+  '/admin/employee/$employeeId/': typeof AdminEmployeeEmployeeIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,22 +174,32 @@ export interface FileRouteTypes {
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/emp-monthly'
+    | '/admin/employee'
     | '/admin/login'
     | '/employee/login'
+    | '/employee/salary'
     | '/semi-admin/login'
     | '/admin/'
     | '/employee/'
     | '/semi-admin/'
-    | '/admin/employee/$employeeId'
+    | '/admin/emp-monthly/$empId'
+    | '/admin/emp-monthly/'
+    | '/admin/employee/'
+    | '/admin/employee/$employeeId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin/login'
     | '/employee/login'
+    | '/employee/salary'
     | '/semi-admin/login'
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/emp-monthly/$empId'
+    | '/admin/emp-monthly'
+    | '/admin/employee'
     | '/admin/employee/$employeeId'
   id:
     | '__root__'
@@ -144,13 +207,19 @@ export interface FileRouteTypes {
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/emp-monthly'
+    | '/admin/employee'
     | '/admin/login'
     | '/employee/login'
+    | '/employee/salary'
     | '/semi-admin/login'
     | '/admin/'
     | '/employee/'
     | '/semi-admin/'
-    | '/admin/employee/$employeeId'
+    | '/admin/emp-monthly/$empId'
+    | '/admin/emp-monthly/'
+    | '/admin/employee/'
+    | '/admin/employee/$employeeId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -197,6 +266,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/emp-monthly': {
+      id: '/admin/emp-monthly'
+      path: '/emp-monthly'
+      fullPath: '/admin/emp-monthly'
+      preLoaderRoute: typeof AdminEmpMonthlyRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/employee': {
+      id: '/admin/employee'
+      path: '/employee'
+      fullPath: '/admin/employee'
+      preLoaderRoute: typeof AdminEmployeeRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -218,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmployeeLoginRouteImport
       parentRoute: typeof EmployeeRouteRoute
     }
+    '/employee/salary': {
+      id: '/employee/salary'
+      path: '/salary'
+      fullPath: '/employee/salary'
+      preLoaderRoute: typeof EmployeeSalaryRouteImport
+      parentRoute: typeof EmployeeRouteRoute
+    }
     '/semi-admin/': {
       id: '/semi-admin/'
       path: '/'
@@ -232,26 +322,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SemiAdminLoginRouteImport
       parentRoute: typeof SemiAdminRouteRoute
     }
-    '/admin/employee/$employeeId': {
-      id: '/admin/employee/$employeeId'
-      path: '/employee/$employeeId'
-      fullPath: '/admin/employee/$employeeId'
-      preLoaderRoute: typeof AdminEmployeeEmployeeIdRouteImport
-      parentRoute: typeof AdminRouteRoute
+    '/admin/emp-monthly/': {
+      id: '/admin/emp-monthly/'
+      path: '/'
+      fullPath: '/admin/emp-monthly/'
+      preLoaderRoute: typeof AdminEmpMonthlyIndexRouteImport
+      parentRoute: typeof AdminEmpMonthlyRouteRoute
+    }
+    '/admin/emp-monthly/$empId': {
+      id: '/admin/emp-monthly/$empId'
+      path: '/$empId'
+      fullPath: '/admin/emp-monthly/$empId'
+      preLoaderRoute: typeof AdminEmpMonthlyEmpIdRouteImport
+      parentRoute: typeof AdminEmpMonthlyRouteRoute
+    }
+    '/admin/employee/': {
+      id: '/admin/employee/'
+      path: '/'
+      fullPath: '/admin/employee/'
+      preLoaderRoute: typeof AdminEmployeeIndexRouteImport
+      parentRoute: typeof AdminEmployeeRoute
+    }
+    '/admin/employee/$employeeId/': {
+      id: '/admin/employee/$employeeId/'
+      path: '/$employeeId'
+      fullPath: '/admin/employee/$employeeId/'
+      preLoaderRoute: typeof AdminEmployeeEmployeeIdIndexRouteImport
+      parentRoute: typeof AdminEmployeeRoute
     }
   }
 }
 
+interface AdminEmpMonthlyRouteRouteChildren {
+  AdminEmpMonthlyEmpIdRoute: typeof AdminEmpMonthlyEmpIdRoute
+  AdminEmpMonthlyIndexRoute: typeof AdminEmpMonthlyIndexRoute
+}
+
+const AdminEmpMonthlyRouteRouteChildren: AdminEmpMonthlyRouteRouteChildren = {
+  AdminEmpMonthlyEmpIdRoute: AdminEmpMonthlyEmpIdRoute,
+  AdminEmpMonthlyIndexRoute: AdminEmpMonthlyIndexRoute,
+}
+
+const AdminEmpMonthlyRouteRouteWithChildren =
+  AdminEmpMonthlyRouteRoute._addFileChildren(AdminEmpMonthlyRouteRouteChildren)
+
+interface AdminEmployeeRouteChildren {
+  AdminEmployeeIndexRoute: typeof AdminEmployeeIndexRoute
+  AdminEmployeeEmployeeIdIndexRoute: typeof AdminEmployeeEmployeeIdIndexRoute
+}
+
+const AdminEmployeeRouteChildren: AdminEmployeeRouteChildren = {
+  AdminEmployeeIndexRoute: AdminEmployeeIndexRoute,
+  AdminEmployeeEmployeeIdIndexRoute: AdminEmployeeEmployeeIdIndexRoute,
+}
+
+const AdminEmployeeRouteWithChildren = AdminEmployeeRoute._addFileChildren(
+  AdminEmployeeRouteChildren,
+)
+
 interface AdminRouteRouteChildren {
+  AdminEmpMonthlyRouteRoute: typeof AdminEmpMonthlyRouteRouteWithChildren
+  AdminEmployeeRoute: typeof AdminEmployeeRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
-  AdminEmployeeEmployeeIdRoute: typeof AdminEmployeeEmployeeIdRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminEmpMonthlyRouteRoute: AdminEmpMonthlyRouteRouteWithChildren,
+  AdminEmployeeRoute: AdminEmployeeRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,
-  AdminEmployeeEmployeeIdRoute: AdminEmployeeEmployeeIdRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
@@ -260,11 +400,13 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 
 interface EmployeeRouteRouteChildren {
   EmployeeLoginRoute: typeof EmployeeLoginRoute
+  EmployeeSalaryRoute: typeof EmployeeSalaryRoute
   EmployeeIndexRoute: typeof EmployeeIndexRoute
 }
 
 const EmployeeRouteRouteChildren: EmployeeRouteRouteChildren = {
   EmployeeLoginRoute: EmployeeLoginRoute,
+  EmployeeSalaryRoute: EmployeeSalaryRoute,
   EmployeeIndexRoute: EmployeeIndexRoute,
 }
 

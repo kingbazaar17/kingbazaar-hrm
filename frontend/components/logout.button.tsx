@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LogoutCookie_clear } from "#/server/admin.logout";
 import { employeeAttendanceLogout } from "#/server/employee.attendance.logout";
-
+import { LogOut } from "lucide-react";
 type LogoutButtonProps = {
   user: {
     role: "admin" | "semi_admin" | "employee";
@@ -47,10 +47,10 @@ export function LogoutButton({ user }: LogoutButtonProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6 items-center">
+    <div className={`flex ${user.role === "employee" ? "justify-between" : "justify-end"}`}>
       {user.role === "employee" && (
         <>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex  items-center gap-2 text-xs">
             <input
               type="checkbox"
               checked={emergency}
@@ -79,9 +79,9 @@ export function LogoutButton({ user }: LogoutButtonProps) {
         type="button"
         onClick={handleLogout}
         disabled={loading || (emergency && !emergencyReason.trim())}
-        className="interactive-button"
-      >
-        {loading ? "Please wait..." : "Log out"}
+        className="rounded-lg p-2 text-neutral-400 transition  hover:bg-neutral-200 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-white"
+        >
+      <LogOut size={17} />
       </button>
     </div>
   );

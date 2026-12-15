@@ -150,91 +150,92 @@ export default function AttendanceTimer() {
     : null;
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xl shadow-black/5 dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-white/5">
-
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold dark:text-white">
-            Today's attendance
-          </p>
-          <p className="mt-1 text-xs text-neutral-500">
-            {attendance.checkOut
-              ? "Your work session is complete"
-              : "Your work session is active"}
-          </p>
-        </div>
-
-        <span
-          className={`rounded-full px-3 py-1 text-xs font-medium ${attendance.checkOut
-              ? "bg-green-500/10 text-green-600 dark:text-green-400"
-              : "bg-blue-500/10 text-blue-600 dark:text-blue-400"
-            }`}
-        >
-          {attendance.checkOut ? "Completed" : "Active"}
-        </span>
-      </div>
-
-      {/* Timer / Worked Duration */}
-      <div className="mt-7">
-        <p className="text-xs font-medium uppercase tracking-wider text-neutral-500">
-          {attendance.checkOut ? "Total time worked" : "Remaining time"}
-        </p>
-
-        <h2 className="mt-2 text-4xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-green-500">
-          {attendance.checkOut
-            ? `${formatTime(worked.hours)}:${formatTime(worked.minutes)}:${formatTime(worked.seconds)}`
-            : `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)}`}
-        </h2>
-
-        {!attendance.checkOut && remaining === 0 && (
-          <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
-            Your 8-hour timer has ended.
-          </p>
-        )}
-      </div>
-
-      {/* Session Details */}
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
-          <p className="text-xs text-neutral-500">Check in</p>
-          <p className="mt-1 text-sm font-semibold dark:text-white">
-            {checkInTime}
-          </p>
-        </div>
-
-        <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
-          <p className="text-xs text-neutral-500">Check out</p>
-          <p className="mt-1 text-sm font-semibold dark:text-white">
-            {checkOutTime ?? "Not checked out"}
-          </p>
-        </div>
-      </div>
-
-      {/* Completed Attendance Details */}
-      {attendance.checkOut && (
-        <div className="mt-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-          <div className="flex items-center justify-between">
-            <p className="text-xs text-neutral-500">Logout type</p>
-
-            <span className="text-xs font-semibold capitalize dark:text-white">
-              {attendance.logoutType ?? "Not specified"}
-            </span>
+    <div className="max-w-xl">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xl shadow-black/5 dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-white/5">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-semibold dark:text-white">
+              Today's attendance
+            </p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {attendance.checkOut
+                ? "Your work session is complete"
+                : "Your work session is active"}
+            </p>
           </div>
 
-          {attendance.logoutType === "emergency" &&
-            attendance.emergencyReason && (
-              <div className="mt-3 rounded-lg bg-amber-500/10 p-3">
-                <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                  Emergency reason
-                </p>
-                <p className="mt-1 text-sm dark:text-neutral-200">
-                  {attendance.emergencyReason}
-                </p>
-              </div>
-            )}
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-medium ${attendance.checkOut
+              ? "bg-green-500/10 text-green-600 dark:text-green-400"
+              : "bg-blue-500/10 text-blue-600 dark:text-blue-400"
+              }`}
+          >
+            {attendance.checkOut ? "Completed" : "Active"}
+          </span>
         </div>
-      )}
+
+        {/* Timer / Worked Duration */}
+        <div className="mt-7">
+          <p className="text-xs font-medium uppercase tracking-wider text-neutral-500">
+            {attendance.checkOut ? "Total time worked" : "Remaining time"}
+          </p>
+
+          <h2 className="mt-2 text-4xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-green-500">
+            {attendance.checkOut
+              ? `${formatTime(worked.hours)}:${formatTime(worked.minutes)}:${formatTime(worked.seconds)}`
+              : `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)}`}
+          </h2>
+
+          {!attendance.checkOut && remaining === 0 && (
+            <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
+              Your 8-hour timer has ended.
+            </p>
+          )}
+        </div>
+
+        {/* Session Details */}
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
+            <p className="text-sm text-neutral-500">Check in</p>
+            <p className="mt-1 text-sm font-semibold dark:text-white">
+              {checkInTime}
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
+            <p className="text-sm text-neutral-500">Check out</p>
+            <p className="mt-1 text-sm font-semibold dark:text-white">
+              {checkOutTime ?? "Not checked out"}
+            </p>
+          </div>
+        </div>
+
+        {/* Completed Attendance Details */}
+        {attendance.checkOut && (
+          <div className="mt-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-neutral-500">Logout type</p>
+
+              <span className="text-xs font-semibold capitalize dark:text-white">
+                {attendance.logoutType ?? "Not specified"}
+              </span>
+            </div>
+
+            {attendance.logoutType === "emergency" &&
+              attendance.emergencyReason && (
+                <div className="mt-3 rounded-lg bg-amber-500/10 p-3">
+                  <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                    Emergency reason
+                  </p>
+                  <p className="mt-1 text-sm dark:text-neutral-200">
+                    {attendance.emergencyReason}
+                  </p>
+                </div>
+              )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import { checkUserSession } from '#/server/user.session';
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import AttendancePage from '../../../components/attendance.page';
-import { LogoutButton } from '../../../components/logout.button';
 import EmployeeProfile from '../../../components/employee.profile';
 export const Route = createFileRoute('/employee/')({
     beforeLoad: async () => {
@@ -29,7 +28,6 @@ function RouteComponent() {
         <main>
             <AttendancePage />
             <EmployeeProfile />
-            <LogoutButton user={user}/>
         </main>
     )
 }

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link} from "@tanstack/react-router";
 import { Search, ChevronRight, Users } from "lucide-react";
-import { Route as AdminRoute } from "../../src/routes/admin";
+import { Route as AdminRoute } from "../../src/routes/admin/employee";
 import type { EmployeeSchemaType } from "../../types/UserType";
 const GetAllEmployeeList = () => {
   const { employees } = AdminRoute.useRouteContext();

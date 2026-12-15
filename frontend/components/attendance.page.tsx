@@ -104,17 +104,17 @@ export default function AttendancePage() {
   };
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Attendance</h1>
-
+    <div className="space-y-4 flex justify-end px-3 items-center">
       {hasAttendance === null ? (
         <p>Checking attendance...</p>
       ) : hasAttendance ? (
         <AttendanceTimer />
       ) : (
         <>
+        <div className="flex flex-col items-center">
         <Camera onCapture={handleCapture} />
         <p className="text-red-500 text-sm">Capture today's attendance to continue working</p>
+        </div>
         </>
       )}
 

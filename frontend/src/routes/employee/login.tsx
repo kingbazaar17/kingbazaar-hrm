@@ -1,5 +1,5 @@
 import { checkUserSession } from '#/server/user.session';
-import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react';
 import type { EmployeeLoginInput } from '../../../types/UserType';
 import { employeeLogin } from '#/server/employee.login';
@@ -8,7 +8,6 @@ import { LuEye, LuEyeClosed } from 'react-icons/lu';
 export const Route = createFileRoute('/employee/login')({
   beforeLoad: async () => {
     const session = await checkUserSession();
-
     if (session.authenticated) {
       throw redirect({ to: "/employee" });
     }

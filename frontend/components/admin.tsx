@@ -1,7 +1,5 @@
-import CreateEmployee from "./adminStuff/create.employee";
-import GetAllEmployeeList from "./adminStuff/get.all.employee.list";
-import { LogoutButton } from "./logout.button";
-
+import { AdminSidebarList } from "../helpers/admin.sidebar";
+import { Sidebar } from "./sidebar";
 type AdminProps = {
 user: {
     role: "admin" | "semi_admin" | "employee";
@@ -11,9 +9,7 @@ user: {
 const Admin = ({user }: AdminProps) => {
   return (
     <main>
-      <CreateEmployee />
-      <GetAllEmployeeList/>
-      <LogoutButton user={user} />
+      <Sidebar items={AdminSidebarList}/> 
     </main>
   );
 };
