@@ -1,9 +1,19 @@
-import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/admin/emp-monthly/$empId')({
-  component: RouteComponent,
-})
+import { createFileRoute } from "@tanstack/react-router";
+import EmpMonthlySalary from "../../../../components/adminStuff/emp.monthly.salary";
+import { getEmployeeMonthlySalaryFn } from "#/server/get.employee.monthly.salaryFn"; 
 
-function RouteComponent() {
-  return <div>Hello "/admin/emp-monthly/$empId"!</div>
-}
+export const Route = createFileRoute("/admin/emp-monthly/$empId")({
+  beforeLoad: async ({ params }) => {
+    const monthlySalaries = await getEmployeeMonthlySalaryFn({
+      data: {
+        employeeId: params.empId,
+      },
+    });
+
+    return {
+      monthlySalaries,
+    };
+  },
+  component: EmpMonthlySalary,
+});

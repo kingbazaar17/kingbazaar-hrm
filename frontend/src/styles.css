@@ -27,3 +27,6 @@ button{
 @utility hover-highlight {
   @apply hover:dark:bg-white/20 rounded-full p-1 active:dark:bg-white/20 not-dark:hover:bg-neutral-300 not-dark:active:bg-neutral-300 transition-colors duration-200 cursor-pointer;
 }
+option{
+  @apply dark:bg-black dark:text-white not-dark:bg-white not-dark:text-white
+}
