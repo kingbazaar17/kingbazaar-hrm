@@ -113,7 +113,7 @@ export default function AttendancePage() {
         <>
         <div className="flex flex-col items-center">
         <Camera onCapture={handleCapture} />
-        <p className="text-red-500 text-sm">Capture today's attendance to continue working</p>
+        <p className="dark:text-neutral-400 md:text-xs text-[10px] mt-2">Click to capture today's attendance</p>
         </div>
         </>
       )}

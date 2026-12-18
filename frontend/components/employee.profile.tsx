@@ -24,8 +24,7 @@ export default function EmployeeProfile() {
     <div className="flex justify-center items-center mt-5">
       <section className="w-full max-w-3xl space-y-6 text-neutral-900 dark:text-neutral-100 px-2">
         <div>
-          <div className="rounded-2xl border 
-       border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-8 shadow-[0px_0px_90px_1px] dark:shadow-gray-800 not-dark:shadow-neutral-500">
+          <div className="">
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="flex size-14 shrink-0 items-center
              justify-center rounded-xl bg-neutral-100 text-xl 

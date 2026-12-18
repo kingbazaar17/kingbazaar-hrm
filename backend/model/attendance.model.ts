@@ -52,30 +52,6 @@ const attendanceSchema = new Schema(
       enum: ["present", "absent", "half-day", "leave"],
       default: "present",
     },
-    emergencyReason: {
-      type: String,
-      trim: true,
-    },
-    salary: {
-      dailySalary: {
-        type: Number,
-        default: 0,
-      },
-      fileName: {
-        type: String,
-      },
-      mimeType: {
-        type: String,
-      },
-      payablePercentage: {
-        type: Number,
-        default: 0,
-      },
-      payableAmount: {
-        type: Number,
-        default: 0,
-      },
-    },
   },
   { timestamps: true }
 );

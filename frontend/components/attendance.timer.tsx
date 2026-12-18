@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { checkUserSession } from "#/server/user.session";
 import { VITE_BACKEND_URL } from "../helpers/env.provider";
+import { LogoutAttendanceButton } from "./logout.attendance";
 
 interface AttendanceData {
   checkIn: string;
@@ -14,7 +15,6 @@ interface AttendanceData {
     totalSeconds: number;
   };
   logoutType: "normal" | "early" | "emergency" | null;
-  emergencyReason?: string | null;
 }
 
 export default function AttendanceTimer() {
@@ -86,7 +86,6 @@ export default function AttendanceTimer() {
 
     return () => clearInterval(interval);
   }, [attendance]);
-
   if (loading) {
     return (
       <div className="rounded-xl border p-5 dark:border-neutral-700 animate-pulse">
@@ -151,7 +150,7 @@ export default function AttendanceTimer() {
 
   return (
     <div className="max-w-xl">
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xl shadow-black/5 dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-white/5">
+      <div>
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
@@ -181,7 +180,7 @@ export default function AttendanceTimer() {
             {attendance.checkOut ? "Total time worked" : "Remaining time"}
           </p>
 
-          <h2 className="mt-2 text-4xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-green-500">
+          <h2 className="mt-2 text-4xl text-neutral-900 dark:text-white">
             {attendance.checkOut
               ? `${formatTime(worked.hours)}:${formatTime(worked.minutes)}:${formatTime(worked.seconds)}`
               : `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)}`}
@@ -196,19 +195,30 @@ export default function AttendanceTimer() {
 
         {/* Session Details */}
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
+          <div className="rounded-xl">
             <p className="text-sm text-neutral-500">Check in</p>
-            <p className="mt-1 text-sm font-semibold dark:text-white">
+            <p className="mt-1 text-xs dark:text-white">
               {checkInTime}
             </p>
           </div>
 
-          <div className="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
+          <div className="rounded-xl">
             <p className="text-sm text-neutral-500">Check out</p>
-            <p className="mt-1 text-sm font-semibold dark:text-white">
+            <p className="mt-1 text-xs dark:text-white">
               {checkOutTime ?? "Not checked out"}
             </p>
           </div>
+          {attendance.checkOut ? (
+            <button
+              type="button"
+              disabled
+              className="text-green-600 cursor-not-allowed uppercase text-xs font-bold"
+            >
+              Already Logged Out
+            </button>
+          ) : (
+            <LogoutAttendanceButton />
+          )}
         </div>
 
         {/* Completed Attendance Details */}
@@ -221,18 +231,6 @@ export default function AttendanceTimer() {
                 {attendance.logoutType ?? "Not specified"}
               </span>
             </div>
-
-            {attendance.logoutType === "emergency" &&
-              attendance.emergencyReason && (
-                <div className="mt-3 rounded-lg bg-amber-500/10 p-3">
-                  <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                    Emergency reason
-                  </p>
-                  <p className="mt-1 text-sm dark:text-neutral-200">
-                    {attendance.emergencyReason}
-                  </p>
-                </div>
-              )}
           </div>
         )}
       </div>

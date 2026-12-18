@@ -1,9 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { checkUserSession } from "#/server/user.session";
-import { getEmployeeByIdFn } from "#/server/get.employee.by.id";
 import { getEmployeeAttendanceFn } from "#/server/get.employee.attendance";
+import { getEmployeeByIdFn } from "#/server/get.employee.by.id";
 import { getEmployeeMonthlySalaryFn } from "#/server/get.employee.monthly.salaryFn";
-import { AdminCalendar } from "../../../../../components/Calender";
+import { checkUserSession } from "#/server/user.session";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { formatDate } from "../../../../../helpers/formatDate";
 
 export const Route = createFileRoute("/admin/employee/$employeeId/")({
   beforeLoad: async ({ params }) => {
@@ -65,7 +65,7 @@ function RouteComponent() {
 
   return (
     <div className="space-y-6 p-6">
-      <div>
+      <div className="text-center">
         <h1 className="text-2xl font-semibold">
           {employee.employeeName}
         </h1>
@@ -75,7 +75,7 @@ function RouteComponent() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-center">
           Attendance History
         </h2>
 
@@ -87,16 +87,21 @@ function RouteComponent() {
           attendance.map((record: any) => (
             <div
               key={record._id.toString()}
-              className="rounded-xl border p-4 space-y-4"
+              className="border-b dark:border-white/20 p-4 space-y-4"
             >
-              <div className="flex justify-between items-center">
+              <div>
+                <h1>Work Date</h1>
+              <div className="flex justify-between items-center mt-2">
                 <h3 className="font-medium">
-                  {record.workDate}
+                  {
+                    formatDate(record.workDate)
+                  }
                 </h3>
 
                 <span className="text-sm capitalize">
                   {record.status}
                 </span>
+              </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -147,44 +152,22 @@ function RouteComponent() {
                     {record.workingDuration?.minutes ?? 0}m
                   </p>
                 </div>
-
-                <div>
-                  <p className="text-xs text-neutral-500">
-                    Daily salary
-                  </p>
-                  <p>₹{record.salary?.dailySalary ?? 0}</p>
-                </div>
-
-                <div>
-                  <p className="text-xs text-neutral-500">
-                    Payable amount
-                  </p>
-                  <p>₹{record.salary?.payableAmount ?? 0}</p>
-                </div>
-
-                <div>
-                  <p className="text-xs text-neutral-500">
-                    Payable percentage
-                  </p>
-                  <p>{record.salary?.payablePercentage ?? 0}%</p>
-                </div>
               </div>
 
               {record.attendanceImage?.length > 0 && (
-                <div className="flex flex-wrap gap-3">
+                <div className="flex justify-center md:justify-start mt-10">
                   {record.attendanceImage.map((image: any) => (
                     <img
                       key={image._id.toString()}
                       src={image.url}
                       alt="Attendance verification"
-                      className="h-24 w-24 rounded-lg object-cover"
+                      className="h-52 w-2h-52  object-cover aspect-square border border-neutral-500"
                     />
                   ))}
                 </div>
               )}
-              <AdminCalendar onSearch={(workDate) => console.log(workDate)
-              } />
             </div>
+          
           ))
         )}
       </section>

@@ -1,25 +1,10 @@
 
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { checkUserSession } from "./user.session";
 import { BACKEND_URL } from "../../helpers/env.provider";
 export const employeeAttendanceLogout = createServerFn({
     method: "POST",
-})
-.validator(
-    z.object({
-        logoutType: z.literal("emergency").optional(),
-        emergencyReason: z.string().trim().min(3).max(500).optional(),
-    }).refine(
-        (data) =>
-            data.logoutType !== "emergency" ||
-            !!data.emergencyReason,
-        {
-            message: "Emergency reason is required",
-            path: ["emergencyReason"],
-        }
-    )
-).handler(async ({ data }) => {
+}).handler(async () => {
 
     const session = await checkUserSession();
 
@@ -28,7 +13,7 @@ export const employeeAttendanceLogout = createServerFn({
     }
 
     const response = await fetch(
-        `${BACKEND_URL}/employee/logout`,
+        `${BACKEND_URL}/employee/logout/attendance`,
         {
             method: "POST",
             headers: {
@@ -37,8 +22,6 @@ export const employeeAttendanceLogout = createServerFn({
             },
             body: JSON.stringify({
                 employeeId: session.user.employeeId,
-                logoutType: data.logoutType,
-                emergencyReason : data.emergencyReason,
             }),
         }
     );

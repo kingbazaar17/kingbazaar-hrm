@@ -34,7 +34,6 @@ export const getTodayAttendance = async (req: Request, res: Response) => {
         checkOut : attendance.checkOut ?? null,
         attendanceImage: attendance.attendanceImage,
         logoutType : attendance.logoutType,
-        emergencyReason : attendance.emergencyReason,
       },
     });
   } catch (error) {

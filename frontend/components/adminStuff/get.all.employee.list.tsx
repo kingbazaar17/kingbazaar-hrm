@@ -40,7 +40,7 @@ const GetAllEmployeeList = () => {
         Employees
       </h2>
       <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-        Manage employee salary records
+        Manage employee attendance records
       </p>
     </div>
 

@@ -105,9 +105,9 @@ const Camera = ({ onCapture }: CameraProps) => {
       <button
         onClick={openCamera}
         disabled={isLoading}
-        className="rounded-md px-5 py-2 font-semibold transition active:scale-95 bg-blue-600 text-white"
+        className="px-3 md:px-5 py-2 font-semibold transition active:scale-95 bg-green-500 dark:text-black text-xs md:text-sm"
       >
-        {isLoading ? "Opening camera..." : "Click to capture"}
+        {isLoading ? "Opening camera..." : "Login"}
       </button>
 
       {error && (
