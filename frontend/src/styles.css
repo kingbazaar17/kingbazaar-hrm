@@ -1,11 +1,12 @@
-
 @import "tailwindcss";
+@import "./fonts.css";
 
 * {
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, -apple-system;
-  touch-action: pan-x pan-y ;
+  font-family: "SF Pro Display" system-ui, sans-serif;
+  touch-action: pan-x pan-y;
 }
+
 html,
 body,
 #app {
@@ -15,18 +16,28 @@ body,
 body {
   margin: 0;
 }
-button{
+
+@theme {
+  --font-sf-pro-display: "SF Pro Display", system-ui, sans-serif;
+  --font-sf-pro-semibold: "SF Pro Text", system-ui, sans-serif;
+}
+
+button {
   @apply cursor-pointer;
 }
-@utility auto-theme{
+
+@utility auto-theme {
   @apply dark:bg-black dark:text-white not-dark:bg-gray-200 not-dark:text-black;
 }
-@utility interactive-button{
-  @apply w-full rounded-xl cursor-pointer bg-blue-600 px-4 py-3 text-sm font-medium text-white  transition hover:bg-blue-700 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+
+@utility interactive-button {
+  @apply w-full rounded-xl cursor-pointer bg-blue-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
 }
+
 @utility hover-highlight {
   @apply hover:dark:bg-white/20 rounded-full p-1 active:dark:bg-white/20 not-dark:hover:bg-neutral-300 not-dark:active:bg-neutral-300 transition-colors duration-200 cursor-pointer;
 }
-option{
+
+option {
   @apply dark:bg-black dark:text-white not-dark:bg-white not-dark:text-white
 }

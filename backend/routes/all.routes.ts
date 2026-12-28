@@ -11,7 +11,7 @@ import { getWorkingDaysController } from "../controllers/get.working.days.contro
 import { employeeAttendanceLogoutController } from "../controllers/attendance.logout.controller";
 const router = Router();
 export const attendanceRoute = router.post("/capture", upload.single("photo"), attendanceController);
-export const getTodayAttendanceRoute = router.get("/today/:employeeId", getTodayAttendance);
+export const getTodayAttendanceRoute = router.get("/api/attendance/today/:employeeId", getTodayAttendance);
 export const employeeLogoutRoute = router.post("/employee/logout/attendance", employeeAttendanceLogoutController);
 export const getMonthlySalariesRoute = router.get("/api/admin/monthly-salaries", getMonthlySalaries);
 export const getAllEmployeesRoute = router.get("/api/admin/get-all-employees-list", getAllEmployees);

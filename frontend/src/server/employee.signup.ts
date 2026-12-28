@@ -6,8 +6,7 @@ import type { employeeCategory } from "../../types/CategoryEnum";
 export const createEmployee = createServerFn({ method: "POST" })
     .validator(
         (data: { employeeId: string; password: string, employeeName : string, employeeSalary : number, category : employeeCategory }) => data
-    )
-    .handler(async ({ data }) => {
+    ).handler(async ({ data }) => {
         const employeeId = data.employeeId.trim();
         const password = data.password;
         const employeeName = data.employeeName;

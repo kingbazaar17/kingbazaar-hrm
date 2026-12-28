@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { checkUserSession } from "./user.session";
 import { BACKEND_URL } from "../../helpers/env.provider";
+import type { AttendanceLogoutType } from "../../types/Attendance.Logout.Type";
 export const employeeAttendanceLogout = createServerFn({
     method: "POST",
 }).handler(async () => {
@@ -26,11 +27,12 @@ export const employeeAttendanceLogout = createServerFn({
         }
     );
 
-    const result = await response.json();
+    const result : AttendanceLogoutType = await response.json() as AttendanceLogoutType;
 
     if (!response.ok) {
         throw new Error(result.message || "Unable to logout");
     }
+console.log(result);
 
-    return result;
+    return result as AttendanceLogoutType;
 });

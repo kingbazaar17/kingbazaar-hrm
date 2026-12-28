@@ -1,10 +1,15 @@
 import {CircleDollarSign} from "lucide-react"
-import type { SidebarItem } from "../types/side.bar.item.type"
-export const EmployeeSidebarList : SidebarItem[] = [
+import type {SidebarSection } from "../types/side.bar.item.type"
+export const EmployeeSidebarList : SidebarSection[] = [
     {
-        name : "Salary & Payroll",
-        icon : CircleDollarSign,
-        href : "/employee/salary",
+        title : "Salary & Payroll",
+        items : [
+            {
+                name : "Salary",
+                icon : CircleDollarSign,
+                href  : "/employee/salary"
+            }
+        ],
 
     }
 ]

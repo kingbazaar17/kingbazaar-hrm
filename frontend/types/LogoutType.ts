@@ -1,1 +1,1 @@
-export type LogoutType = "emergency" | undefined;
+export type LogoutType = "early" | "normal" | undefined;

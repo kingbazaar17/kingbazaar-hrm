@@ -1,6 +1,6 @@
 
 import { createServerFn } from "@tanstack/react-start";
-import { getCookie } from "@tanstack/react-start/server";
+import { getCookie} from "@tanstack/react-start/server";
 import { connectDB } from "#/db/mongodb";
 import EmployeeModel from "#/models/employee.model";
 import AdminModel from "#/models/admin.model";
@@ -23,7 +23,6 @@ export const checkUserSession = createServerFn({ method: "GET" })
     }
 
     await connectDB();
-
     // Check admin first
     const admin = await AdminModel.findOne({
       _id,
@@ -58,7 +57,6 @@ export const checkUserSession = createServerFn({ method: "GET" })
     if (!employee) {
       return { authenticated: false as const };
     }
-
     // Current month (Asia/Kolkata)
     const currentMonth = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Kolkata",
@@ -70,9 +68,9 @@ export const checkUserSession = createServerFn({ method: "GET" })
     let dailySalary: number | null = null;
     let totalWorkingDays: number | null = null;
     let remainingSalary: number | null = null;
-    let totalDeductionAmount : number | null = null;
-    let payableSalary : number | null = null;
-    let daysWorked : number | null = null;
+    let totalDeductionAmount: number | null = null;
+    let payableSalary: number | null = null;
+    let daysWorked: number | null = null;
     // Fetch salary from Express backend
     try {
       const salaryResponse = await fetch(
@@ -80,15 +78,14 @@ export const checkUserSession = createServerFn({ method: "GET" })
         {
           method: "GET",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "application/json"
           },
-          signal: AbortSignal.timeout(5000),
         }
       );
-
       if (salaryResponse.ok) {
         const salaryData = await salaryResponse.json();
-
+        console.log(salaryData);
+        
         if (salaryData?.success && Array.isArray(salaryData.salaries)) {
           const currentSalary = salaryData.salaries.find(
             (salary: { month: string }) =>

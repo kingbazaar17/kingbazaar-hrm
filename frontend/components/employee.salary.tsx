@@ -3,7 +3,7 @@ import { Detail } from './detail'
 import { Route as EmployeeRoute } from '#/routes/employee/salary'
 import { formatDate } from '../helpers/formatDate';
 const EmployeeSalary = () => {
-    const { user } = EmployeeRoute.useRouteContext();
+    const {user} = EmployeeRoute.useRouteContext();
     if(!user) return;
     return (
 

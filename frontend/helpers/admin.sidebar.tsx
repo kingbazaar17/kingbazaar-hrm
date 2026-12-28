@@ -1,16 +1,50 @@
-import {UserGroupIcon} from "lucide-react"
-import type { SidebarItem } from "../types/side.bar.item.type"
-export const AdminSidebarList : SidebarItem[] = [
+import {BriefcaseBusiness, DollarSign, DoorOpen, HouseCog, LucideLayoutDashboard, MosqueIcon, UserGroup, UserPen} from "lucide-react"
+import type { SidebarSection } from "../types/side.bar.item.type"
+export const AdminSidebarList : SidebarSection[] = [
     {
-        name : "Employee Records",
-        icon : UserGroupIcon,
-        href : "/admin/employee",
-
+       title : "Dashboard",
+       items : [
+       {
+        name : "Dashboard",
+        icon : LucideLayoutDashboard,
+        href : "/admin"
+       }
+       ],
     },
     {
-        name : "Monthly Salaries & Deductions",
-        icon : UserGroupIcon,
-        href : "/admin/emp-monthly",
+        title : "Masters",
+        items : [
+            {
+                name : "Add Department",
+                icon : HouseCog,
+                badge : 0,
+                href : "/admin/create-dept",
+            }, 
+            {
+                name : "Add Designation",
+                icon : BriefcaseBusiness
+            },
+            {
+                name : "Employee Type",
+                icon  : UserGroup,
+            },
+            {
+                name : "Salary Type",
+                icon : DollarSign,
+            },
+            {
+                name : "Leave Master",
+                icon : DoorOpen,
+            },
+            {
+                name : "Holiday Master",
+                icon : MosqueIcon,
+            },
+            {
+                name : "Grace Period Master",
+                icon : UserPen,
+            },
 
-    },
+        ]
+    }
 ]

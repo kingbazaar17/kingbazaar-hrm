@@ -2,10 +2,8 @@ import { checkUserSession } from '#/server/user.session'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import EmployeeSalary from '../../../components/employee.salary';
 export const Route = createFileRoute('/employee/salary')({
-    component: EmployeeSalary,
     beforeLoad: async () => {
         const session = await checkUserSession();
-        if(!session) return null;
         if (!session.authenticated) {
             throw redirect({ to: "/employee/login" });
         }
@@ -13,6 +11,10 @@ export const Route = createFileRoute('/employee/salary')({
         {
             throw redirect({to : "/employee/login"});
         }
-    }
+        return {
+            user : session.user,
+        }
+    },
+    component: EmployeeSalary,
 })
 

@@ -27,6 +27,6 @@ export const Route = createFileRoute('/admin/')({
   component: RouteComponent,
 })
 function RouteComponent() {
- const { user } = Route.useRouteContext();
-  return <Admin user={user} />;
+  
+  return <Admin />;
 }

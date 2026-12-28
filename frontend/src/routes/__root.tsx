@@ -31,7 +31,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className='auto-theme'>
+    <html lang="en" className='auto-theme font-sf-pro-display'>
       <head>
         <HeadContent />
       </head>

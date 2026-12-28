@@ -9,6 +9,7 @@ export const getEmployeeMonthlySalaryController = async (
     await connectDB();
 
     const { employeeId } = req.params;
+console.log("emp id in salary lol is ", employeeId);
 
     if (!employeeId) {
       return res.status(400).json({
@@ -20,7 +21,6 @@ export const getEmployeeMonthlySalaryController = async (
     const salaries = await MonthlySalary.find({ employeeId })
       .sort({ month: -1 })
       .lean();
-
     return res.status(200).json({
       success: true,
       salaries,

@@ -14,6 +14,9 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as EmployeeRouteRouteImport } from './routes/employee/route'
 import { Route as SemiAdminRouteRouteImport } from './routes/semi-admin/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAddDesignationRouteRouteImport } from './routes/admin/add-designation/route'
+import { Route as AdminCreateDeptRouteRouteImport } from './routes/admin/create-dept/route'
+import { Route as AdminEmpCrudRouteRouteImport } from './routes/admin/emp-crud/route'
 import { Route as AdminEmpMonthlyRouteRouteImport } from './routes/admin/emp-monthly/route'
 import { Route as AdminEmployeeRouteImport } from './routes/admin/employee'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -22,6 +25,9 @@ import { Route as EmployeeLoginRouteImport } from './routes/employee/login'
 import { Route as EmployeeSalaryRouteImport } from './routes/employee/salary'
 import { Route as SemiAdminIndexRouteImport } from './routes/semi-admin/index'
 import { Route as SemiAdminLoginRouteImport } from './routes/semi-admin/login'
+import { Route as AdminAddDesignationIndexRouteImport } from './routes/admin/add-designation/index'
+import { Route as AdminCreateDeptIndexRouteImport } from './routes/admin/create-dept/index'
+import { Route as AdminEmpCrudIndexRouteImport } from './routes/admin/emp-crud/index'
 import { Route as AdminEmpMonthlyIndexRouteImport } from './routes/admin/emp-monthly/index'
 import { Route as AdminEmpMonthlyEmpIdRouteImport } from './routes/admin/emp-monthly/$empId'
 import { Route as AdminEmployeeIndexRouteImport } from './routes/admin/employee/index'
@@ -50,6 +56,22 @@ const SemiAdminRouteRoute = SemiAdminRouteRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAddDesignationRouteRoute =
+  AdminAddDesignationRouteRouteImport.update({
+    id: '/add-designation',
+    path: '/add-designation',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminCreateDeptRouteRoute = AdminCreateDeptRouteRouteImport.update({
+  id: '/create-dept',
+  path: '/create-dept',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEmpCrudRouteRoute = AdminEmpCrudRouteRouteImport.update({
+  id: '/emp-crud',
+  path: '/emp-crud',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminEmpMonthlyRouteRoute = AdminEmpMonthlyRouteRouteImport.update({
@@ -92,6 +114,22 @@ const SemiAdminLoginRoute = SemiAdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => SemiAdminRouteRoute,
 } as any)
+const AdminAddDesignationIndexRoute =
+  AdminAddDesignationIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminAddDesignationRouteRoute,
+  } as any)
+const AdminCreateDeptIndexRoute = AdminCreateDeptIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminCreateDeptRouteRoute,
+} as any)
+const AdminEmpCrudIndexRoute = AdminEmpCrudIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminEmpCrudRouteRoute,
+} as any)
 const AdminEmpMonthlyIndexRoute = AdminEmpMonthlyIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -119,6 +157,9 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
+  '/admin/add-designation': typeof AdminAddDesignationRouteRouteWithChildren
+  '/admin/create-dept': typeof AdminCreateDeptRouteRouteWithChildren
+  '/admin/emp-crud': typeof AdminEmpCrudRouteRouteWithChildren
   '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
   '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
@@ -129,6 +170,9 @@ export interface FileRoutesByFullPath {
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
   '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/add-designation/': typeof AdminAddDesignationIndexRoute
+  '/admin/create-dept/': typeof AdminCreateDeptIndexRoute
+  '/admin/emp-crud/': typeof AdminEmpCrudIndexRoute
   '/admin/emp-monthly/': typeof AdminEmpMonthlyIndexRoute
   '/admin/employee/': typeof AdminEmployeeIndexRoute
   '/admin/employee/$employeeId/': typeof AdminEmployeeEmployeeIdIndexRoute
@@ -143,6 +187,9 @@ export interface FileRoutesByTo {
   '/employee': typeof EmployeeIndexRoute
   '/semi-admin': typeof SemiAdminIndexRoute
   '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/add-designation': typeof AdminAddDesignationIndexRoute
+  '/admin/create-dept': typeof AdminCreateDeptIndexRoute
+  '/admin/emp-crud': typeof AdminEmpCrudIndexRoute
   '/admin/emp-monthly': typeof AdminEmpMonthlyIndexRoute
   '/admin/employee': typeof AdminEmployeeIndexRoute
   '/admin/employee/$employeeId': typeof AdminEmployeeEmployeeIdIndexRoute
@@ -153,6 +200,9 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
+  '/admin/add-designation': typeof AdminAddDesignationRouteRouteWithChildren
+  '/admin/create-dept': typeof AdminCreateDeptRouteRouteWithChildren
+  '/admin/emp-crud': typeof AdminEmpCrudRouteRouteWithChildren
   '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
   '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
@@ -163,6 +213,9 @@ export interface FileRoutesById {
   '/employee/': typeof EmployeeIndexRoute
   '/semi-admin/': typeof SemiAdminIndexRoute
   '/admin/emp-monthly/$empId': typeof AdminEmpMonthlyEmpIdRoute
+  '/admin/add-designation/': typeof AdminAddDesignationIndexRoute
+  '/admin/create-dept/': typeof AdminCreateDeptIndexRoute
+  '/admin/emp-crud/': typeof AdminEmpCrudIndexRoute
   '/admin/emp-monthly/': typeof AdminEmpMonthlyIndexRoute
   '/admin/employee/': typeof AdminEmployeeIndexRoute
   '/admin/employee/$employeeId/': typeof AdminEmployeeEmployeeIdIndexRoute
@@ -174,6 +227,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/add-designation'
+    | '/admin/create-dept'
+    | '/admin/emp-crud'
     | '/admin/emp-monthly'
     | '/admin/employee'
     | '/admin/login'
@@ -184,6 +240,9 @@ export interface FileRouteTypes {
     | '/employee/'
     | '/semi-admin/'
     | '/admin/emp-monthly/$empId'
+    | '/admin/add-designation/'
+    | '/admin/create-dept/'
+    | '/admin/emp-crud/'
     | '/admin/emp-monthly/'
     | '/admin/employee/'
     | '/admin/employee/$employeeId/'
@@ -198,6 +257,9 @@ export interface FileRouteTypes {
     | '/employee'
     | '/semi-admin'
     | '/admin/emp-monthly/$empId'
+    | '/admin/add-designation'
+    | '/admin/create-dept'
+    | '/admin/emp-crud'
     | '/admin/emp-monthly'
     | '/admin/employee'
     | '/admin/employee/$employeeId'
@@ -207,6 +269,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/employee'
     | '/semi-admin'
+    | '/admin/add-designation'
+    | '/admin/create-dept'
+    | '/admin/emp-crud'
     | '/admin/emp-monthly'
     | '/admin/employee'
     | '/admin/login'
@@ -217,6 +282,9 @@ export interface FileRouteTypes {
     | '/employee/'
     | '/semi-admin/'
     | '/admin/emp-monthly/$empId'
+    | '/admin/add-designation/'
+    | '/admin/create-dept/'
+    | '/admin/emp-crud/'
     | '/admin/emp-monthly/'
     | '/admin/employee/'
     | '/admin/employee/$employeeId/'
@@ -264,6 +332,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/add-designation': {
+      id: '/admin/add-designation'
+      path: '/add-designation'
+      fullPath: '/admin/add-designation'
+      preLoaderRoute: typeof AdminAddDesignationRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/create-dept': {
+      id: '/admin/create-dept'
+      path: '/create-dept'
+      fullPath: '/admin/create-dept'
+      preLoaderRoute: typeof AdminCreateDeptRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/emp-crud': {
+      id: '/admin/emp-crud'
+      path: '/emp-crud'
+      fullPath: '/admin/emp-crud'
+      preLoaderRoute: typeof AdminEmpCrudRouteRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/emp-monthly': {
@@ -322,6 +411,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SemiAdminLoginRouteImport
       parentRoute: typeof SemiAdminRouteRoute
     }
+    '/admin/add-designation/': {
+      id: '/admin/add-designation/'
+      path: '/'
+      fullPath: '/admin/add-designation/'
+      preLoaderRoute: typeof AdminAddDesignationIndexRouteImport
+      parentRoute: typeof AdminAddDesignationRouteRoute
+    }
+    '/admin/create-dept/': {
+      id: '/admin/create-dept/'
+      path: '/'
+      fullPath: '/admin/create-dept/'
+      preLoaderRoute: typeof AdminCreateDeptIndexRouteImport
+      parentRoute: typeof AdminCreateDeptRouteRoute
+    }
+    '/admin/emp-crud/': {
+      id: '/admin/emp-crud/'
+      path: '/'
+      fullPath: '/admin/emp-crud/'
+      preLoaderRoute: typeof AdminEmpCrudIndexRouteImport
+      parentRoute: typeof AdminEmpCrudRouteRoute
+    }
     '/admin/emp-monthly/': {
       id: '/admin/emp-monthly/'
       path: '/'
@@ -353,6 +463,42 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminAddDesignationRouteRouteChildren {
+  AdminAddDesignationIndexRoute: typeof AdminAddDesignationIndexRoute
+}
+
+const AdminAddDesignationRouteRouteChildren: AdminAddDesignationRouteRouteChildren =
+  {
+    AdminAddDesignationIndexRoute: AdminAddDesignationIndexRoute,
+  }
+
+const AdminAddDesignationRouteRouteWithChildren =
+  AdminAddDesignationRouteRoute._addFileChildren(
+    AdminAddDesignationRouteRouteChildren,
+  )
+
+interface AdminCreateDeptRouteRouteChildren {
+  AdminCreateDeptIndexRoute: typeof AdminCreateDeptIndexRoute
+}
+
+const AdminCreateDeptRouteRouteChildren: AdminCreateDeptRouteRouteChildren = {
+  AdminCreateDeptIndexRoute: AdminCreateDeptIndexRoute,
+}
+
+const AdminCreateDeptRouteRouteWithChildren =
+  AdminCreateDeptRouteRoute._addFileChildren(AdminCreateDeptRouteRouteChildren)
+
+interface AdminEmpCrudRouteRouteChildren {
+  AdminEmpCrudIndexRoute: typeof AdminEmpCrudIndexRoute
+}
+
+const AdminEmpCrudRouteRouteChildren: AdminEmpCrudRouteRouteChildren = {
+  AdminEmpCrudIndexRoute: AdminEmpCrudIndexRoute,
+}
+
+const AdminEmpCrudRouteRouteWithChildren =
+  AdminEmpCrudRouteRoute._addFileChildren(AdminEmpCrudRouteRouteChildren)
+
 interface AdminEmpMonthlyRouteRouteChildren {
   AdminEmpMonthlyEmpIdRoute: typeof AdminEmpMonthlyEmpIdRoute
   AdminEmpMonthlyIndexRoute: typeof AdminEmpMonthlyIndexRoute
@@ -381,6 +527,9 @@ const AdminEmployeeRouteWithChildren = AdminEmployeeRoute._addFileChildren(
 )
 
 interface AdminRouteRouteChildren {
+  AdminAddDesignationRouteRoute: typeof AdminAddDesignationRouteRouteWithChildren
+  AdminCreateDeptRouteRoute: typeof AdminCreateDeptRouteRouteWithChildren
+  AdminEmpCrudRouteRoute: typeof AdminEmpCrudRouteRouteWithChildren
   AdminEmpMonthlyRouteRoute: typeof AdminEmpMonthlyRouteRouteWithChildren
   AdminEmployeeRoute: typeof AdminEmployeeRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
@@ -388,6 +537,9 @@ interface AdminRouteRouteChildren {
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAddDesignationRouteRoute: AdminAddDesignationRouteRouteWithChildren,
+  AdminCreateDeptRouteRoute: AdminCreateDeptRouteRouteWithChildren,
+  AdminEmpCrudRouteRoute: AdminEmpCrudRouteRouteWithChildren,
   AdminEmpMonthlyRouteRoute: AdminEmpMonthlyRouteRouteWithChildren,
   AdminEmployeeRoute: AdminEmployeeRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,

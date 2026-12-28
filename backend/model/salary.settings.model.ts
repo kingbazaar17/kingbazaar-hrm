@@ -1,5 +1,6 @@
 
 import mongoose, { Model, mongo, Schema } from "mongoose";
+import { GRACE_PERIOD } from "../utils/constansts/gracetime";
 
 const salarySettingsSchema = new Schema(  
   {
@@ -9,7 +10,7 @@ const salarySettingsSchema = new Schema(
     },
     graceDaysAllowed: {
       type: Number,
-      default: 3,
+      default: GRACE_PERIOD,
     },
 
     deductionPercentages: {

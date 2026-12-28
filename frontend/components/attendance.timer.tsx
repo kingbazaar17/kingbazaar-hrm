@@ -1,9 +1,7 @@
 
 import { useEffect, useState } from "react";
-import { checkUserSession } from "#/server/user.session";
-import { VITE_BACKEND_URL } from "../helpers/env.provider";
-import { LogoutAttendanceButton } from "./logout.attendance";
-
+import { LogoutAttendanceButton } from "./logout.attendance.button";
+import { getTodayAttendanceFn } from "#/server/get.attendance";
 interface AttendanceData {
   checkIn: string;
   checkOut: string | null;
@@ -14,7 +12,7 @@ interface AttendanceData {
     seconds: number;
     totalSeconds: number;
   };
-  logoutType: "normal" | "early" | "emergency" | null;
+  logoutType: "normal" | "early" | null;
 }
 
 export default function AttendanceTimer() {
@@ -24,48 +22,36 @@ export default function AttendanceTimer() {
   const [error, setError] = useState("");
 
   // Fetch today's attendance
-  useEffect(() => {
-    const loadAttendance = async () => {
-      try {
-        const session = await checkUserSession();
+useEffect(() => {
+  const loadAttendance = async () => {
+    try {
+      const result = await getTodayAttendanceFn();
 
-        if (!session.authenticated || session.accountType !== "employee") {
-          throw new Error("Employee login required");
+      console.log("Attendance result is in frontend",result);
+
+      if (result.hasAttendance && result.data) {
+        setAttendance(result.data);
+
+        if (!result.data.checkOut && result.data.countdownEndsAt) {
+          setRemaining(
+            Math.max(
+              0,
+              new Date(result.data.countdownEndsAt).getTime() - Date.now()
+            )
+          );
         }
-
-        const response = await fetch(
-          `${VITE_BACKEND_URL}/api/attendance/today/${session.user.employeeId}`
-        );
-
-        const result = await response.json();
-        console.log(result);
-        if (!response.ok) {
-          throw new Error(result.message || "Unable to load attendance");
-        }
-
-        if (result.hasAttendance && result.data) {
-          setAttendance(result.data);
-
-          if (!result.data.checkOut && result.data.countdownEndsAt) {
-            setRemaining(
-              Math.max(
-                0,
-                new Date(result.data.countdownEndsAt).getTime() - Date.now()
-              )
-            );
-          }
-        }
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Something went wrong"
-        );
-      } finally {
-        setLoading(false);
       }
-    };
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    loadAttendance();
-  }, []);
+  loadAttendance();
+}, []);
 
   // Update countdown every second while attendance is active
   useEffect(() => {
@@ -99,10 +85,9 @@ export default function AttendanceTimer() {
   if (error) {
     return (
       <div className="rounded-xl border border-red-500/30 p-5">
-        <p className="text-sm font-medium text-red-500">
-          Unable to load attendance
+        <p className="text-xs text-red-500">
+          Unable to load attendance turn on the backend
         </p>
-        <p className="mt-1 text-xs text-gray-500">{error}</p>
       </div>
     );
   }
@@ -149,12 +134,12 @@ export default function AttendanceTimer() {
     : null;
 
   return (
-    <div className="max-w-xl">
+    <div className="">
       <div>
         {/* Header */}
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-semibold dark:text-white">
+          <div className="font-sf-pro-semibold">
+            <p className="text-sm dark:text-white">
               Today's attendance
             </p>
             <p className="mt-1 text-xs text-neutral-500">
@@ -187,7 +172,7 @@ export default function AttendanceTimer() {
           </h2>
 
           {!attendance.checkOut && remaining === 0 && (
-            <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
+            <p className="mt-2 text-xs font-sf-pro-semibold text-amber-600 dark:text-amber-400">
               Your 8-hour timer has ended.
             </p>
           )}

@@ -18,8 +18,5 @@ export const getAllEmployeesFn = createServerFn({
     throw new Error("Failed to fetch employees");
   }
   const result = await response.json();
-  console.log("Result in get all employees list", result);
-  console.log(result.data);
-
   return result.data;
 });

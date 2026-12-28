@@ -1,0 +1,16 @@
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/sf-pro-display_regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("/sf-pro-text_semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
