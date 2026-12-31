@@ -15,12 +15,15 @@ import { Route as EmployeeRouteRouteImport } from './routes/employee/route'
 import { Route as SemiAdminRouteRouteImport } from './routes/semi-admin/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAddDesignationRouteRouteImport } from './routes/admin/add-designation/route'
+import { Route as AdminApproveLeaveRouteRouteImport } from './routes/admin/approve-leave/route'
 import { Route as AdminCreateDeptRouteRouteImport } from './routes/admin/create-dept/route'
 import { Route as AdminEmpCrudRouteRouteImport } from './routes/admin/emp-crud/route'
 import { Route as AdminEmpMonthlyRouteRouteImport } from './routes/admin/emp-monthly/route'
 import { Route as AdminEmployeeRouteImport } from './routes/admin/employee'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminRejectLeaveRouteRouteImport } from './routes/admin/reject-leave/route'
 import { Route as EmployeeIndexRouteImport } from './routes/employee/index'
+import { Route as EmployeeApplyLeaveRouteRouteImport } from './routes/employee/apply-leave/route'
 import { Route as EmployeeLoginRouteImport } from './routes/employee/login'
 import { Route as EmployeeSalaryRouteImport } from './routes/employee/salary'
 import { Route as SemiAdminIndexRouteImport } from './routes/semi-admin/index'
@@ -64,6 +67,11 @@ const AdminAddDesignationRouteRoute =
     path: '/add-designation',
     getParentRoute: () => AdminRouteRoute,
   } as any)
+const AdminApproveLeaveRouteRoute = AdminApproveLeaveRouteRouteImport.update({
+  id: '/approve-leave',
+  path: '/approve-leave',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminCreateDeptRouteRoute = AdminCreateDeptRouteRouteImport.update({
   id: '/create-dept',
   path: '/create-dept',
@@ -89,9 +97,19 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminRejectLeaveRouteRoute = AdminRejectLeaveRouteRouteImport.update({
+  id: '/reject-leave',
+  path: '/reject-leave',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const EmployeeIndexRoute = EmployeeIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => EmployeeRouteRoute,
+} as any)
+const EmployeeApplyLeaveRouteRoute = EmployeeApplyLeaveRouteRouteImport.update({
+  id: '/apply-leave',
+  path: '/apply-leave',
   getParentRoute: () => EmployeeRouteRoute,
 } as any)
 const EmployeeLoginRoute = EmployeeLoginRouteImport.update({
@@ -158,9 +176,12 @@ export interface FileRoutesByFullPath {
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
   '/admin/add-designation': typeof AdminAddDesignationRouteRouteWithChildren
+  '/admin/approve-leave': typeof AdminApproveLeaveRouteRoute
   '/admin/create-dept': typeof AdminCreateDeptRouteRouteWithChildren
   '/admin/emp-crud': typeof AdminEmpCrudRouteRouteWithChildren
   '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
+  '/admin/reject-leave': typeof AdminRejectLeaveRouteRoute
+  '/employee/apply-leave': typeof EmployeeApplyLeaveRouteRoute
   '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
@@ -179,6 +200,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/approve-leave': typeof AdminApproveLeaveRouteRoute
+  '/admin/reject-leave': typeof AdminRejectLeaveRouteRoute
+  '/employee/apply-leave': typeof EmployeeApplyLeaveRouteRoute
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
   '/employee/salary': typeof EmployeeSalaryRoute
@@ -201,9 +225,12 @@ export interface FileRoutesById {
   '/employee': typeof EmployeeRouteRouteWithChildren
   '/semi-admin': typeof SemiAdminRouteRouteWithChildren
   '/admin/add-designation': typeof AdminAddDesignationRouteRouteWithChildren
+  '/admin/approve-leave': typeof AdminApproveLeaveRouteRoute
   '/admin/create-dept': typeof AdminCreateDeptRouteRouteWithChildren
   '/admin/emp-crud': typeof AdminEmpCrudRouteRouteWithChildren
   '/admin/emp-monthly': typeof AdminEmpMonthlyRouteRouteWithChildren
+  '/admin/reject-leave': typeof AdminRejectLeaveRouteRoute
+  '/employee/apply-leave': typeof EmployeeApplyLeaveRouteRoute
   '/admin/employee': typeof AdminEmployeeRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
@@ -228,9 +255,12 @@ export interface FileRouteTypes {
     | '/employee'
     | '/semi-admin'
     | '/admin/add-designation'
+    | '/admin/approve-leave'
     | '/admin/create-dept'
     | '/admin/emp-crud'
     | '/admin/emp-monthly'
+    | '/admin/reject-leave'
+    | '/employee/apply-leave'
     | '/admin/employee'
     | '/admin/login'
     | '/employee/login'
@@ -249,6 +279,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin/approve-leave'
+    | '/admin/reject-leave'
+    | '/employee/apply-leave'
     | '/admin/login'
     | '/employee/login'
     | '/employee/salary'
@@ -270,9 +303,12 @@ export interface FileRouteTypes {
     | '/employee'
     | '/semi-admin'
     | '/admin/add-designation'
+    | '/admin/approve-leave'
     | '/admin/create-dept'
     | '/admin/emp-crud'
     | '/admin/emp-monthly'
+    | '/admin/reject-leave'
+    | '/employee/apply-leave'
     | '/admin/employee'
     | '/admin/login'
     | '/employee/login'
@@ -341,6 +377,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAddDesignationRouteRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/approve-leave': {
+      id: '/admin/approve-leave'
+      path: '/approve-leave'
+      fullPath: '/admin/approve-leave'
+      preLoaderRoute: typeof AdminApproveLeaveRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/create-dept': {
       id: '/admin/create-dept'
       path: '/create-dept'
@@ -376,11 +419,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/reject-leave': {
+      id: '/admin/reject-leave'
+      path: '/reject-leave'
+      fullPath: '/admin/reject-leave'
+      preLoaderRoute: typeof AdminRejectLeaveRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/employee/': {
       id: '/employee/'
       path: '/'
       fullPath: '/employee/'
       preLoaderRoute: typeof EmployeeIndexRouteImport
+      parentRoute: typeof EmployeeRouteRoute
+    }
+    '/employee/apply-leave': {
+      id: '/employee/apply-leave'
+      path: '/apply-leave'
+      fullPath: '/employee/apply-leave'
+      preLoaderRoute: typeof EmployeeApplyLeaveRouteRouteImport
       parentRoute: typeof EmployeeRouteRoute
     }
     '/employee/login': {
@@ -528,9 +585,11 @@ const AdminEmployeeRouteWithChildren = AdminEmployeeRoute._addFileChildren(
 
 interface AdminRouteRouteChildren {
   AdminAddDesignationRouteRoute: typeof AdminAddDesignationRouteRouteWithChildren
+  AdminApproveLeaveRouteRoute: typeof AdminApproveLeaveRouteRoute
   AdminCreateDeptRouteRoute: typeof AdminCreateDeptRouteRouteWithChildren
   AdminEmpCrudRouteRoute: typeof AdminEmpCrudRouteRouteWithChildren
   AdminEmpMonthlyRouteRoute: typeof AdminEmpMonthlyRouteRouteWithChildren
+  AdminRejectLeaveRouteRoute: typeof AdminRejectLeaveRouteRoute
   AdminEmployeeRoute: typeof AdminEmployeeRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -538,9 +597,11 @@ interface AdminRouteRouteChildren {
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAddDesignationRouteRoute: AdminAddDesignationRouteRouteWithChildren,
+  AdminApproveLeaveRouteRoute: AdminApproveLeaveRouteRoute,
   AdminCreateDeptRouteRoute: AdminCreateDeptRouteRouteWithChildren,
   AdminEmpCrudRouteRoute: AdminEmpCrudRouteRouteWithChildren,
   AdminEmpMonthlyRouteRoute: AdminEmpMonthlyRouteRouteWithChildren,
+  AdminRejectLeaveRouteRoute: AdminRejectLeaveRouteRoute,
   AdminEmployeeRoute: AdminEmployeeRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -551,12 +612,14 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 )
 
 interface EmployeeRouteRouteChildren {
+  EmployeeApplyLeaveRouteRoute: typeof EmployeeApplyLeaveRouteRoute
   EmployeeLoginRoute: typeof EmployeeLoginRoute
   EmployeeSalaryRoute: typeof EmployeeSalaryRoute
   EmployeeIndexRoute: typeof EmployeeIndexRoute
 }
 
 const EmployeeRouteRouteChildren: EmployeeRouteRouteChildren = {
+  EmployeeApplyLeaveRouteRoute: EmployeeApplyLeaveRouteRoute,
   EmployeeLoginRoute: EmployeeLoginRoute,
   EmployeeSalaryRoute: EmployeeSalaryRoute,
   EmployeeIndexRoute: EmployeeIndexRoute,

@@ -1,4 +1,4 @@
-import {CircleDollarSign} from "lucide-react"
+import {CircleDollarSign, DoorOpen} from "lucide-react"
 import type {SidebarSection } from "../types/side.bar.item.type"
 export const EmployeeSidebarList : SidebarSection[] = [
     {
@@ -11,5 +11,15 @@ export const EmployeeSidebarList : SidebarSection[] = [
             }
         ],
 
+    },
+    {
+        title : "Leave",
+        items : [
+            {
+                name : "Apply Leave",
+                icon : DoorOpen,
+                href : "/employee/apply-leave"
+            }
+        ]
     }
 ]

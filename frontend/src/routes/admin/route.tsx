@@ -18,7 +18,9 @@ function RouteComponent(){
   const authenticated : boolean = session.authenticated;
   return (
     <>
-
+      {
+        authenticated && <Sidebar title="Admin Panel" sections={AdminSidebarList}/>
+      }
       <Outlet/>
     </>
   )

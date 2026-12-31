@@ -35,6 +35,17 @@ export const AdminSidebarList : SidebarSection[] = [
             {
                 name : "Leave Master",
                 icon : DoorOpen,
+                badge : 2,
+                children : [
+                    {
+                        name : "Approve Leave",
+                        href : "/admin/approve-leave",
+
+                    },
+                    {
+                        name : "Reject Leave"
+                    }
+                ]
             },
             {
                 name : "Holiday Master",

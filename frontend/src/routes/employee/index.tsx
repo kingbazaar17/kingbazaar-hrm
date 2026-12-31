@@ -43,9 +43,11 @@ export const Route = createFileRoute('/employee/')({
 })
 
 function RouteComponent() {
+    const {user} = Route.useRouteContext();
+    const name = user.employeeName;
     return (
         <main>
-            <Sidebar title="Employee Salary" sections={EmployeeSidebarList} />
+            <Sidebar title={`${name} Panel`} sections={EmployeeSidebarList} />
             <AttendancePage />
             <EmployeeProfile />
         </main>

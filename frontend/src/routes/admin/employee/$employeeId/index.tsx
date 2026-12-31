@@ -60,11 +60,11 @@ function RouteComponent() {
   const { employee, attendance } = Route.useRouteContext();
 
   if (!employee) {
-    return <div>Employee not found</div>;
+    return <div className="text-center text-2xl inline-flex min-h-screen justify-center items-center w-full">Employee not found. Make sure you have entered correct ID</div>;
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6 p-6 max-w-2xl mx-auto">
       <div className="text-center">
         <h1 className="text-2xl font-semibold">
           {employee.employeeName}

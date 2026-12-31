@@ -292,7 +292,7 @@ export function Sidebar({
 
       {/* Mobile open button */}
       {isMobile && !mobileOpen && (
-        <div className="sticky top-0 z-30 mb-5">
+        <div className="sticky top-0 z-30 mb-5 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}

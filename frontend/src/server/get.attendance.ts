@@ -56,7 +56,6 @@ export const getTodayAttendanceFn = createServerFn({
         result.message || "Unable to load attendance"
       );
     }
-
     return result;
   } catch (error) {
     console.error("Attendance server function error:", error);

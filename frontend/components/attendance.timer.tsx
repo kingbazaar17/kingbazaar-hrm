@@ -1,7 +1,9 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LogoutAttendanceButton } from "./logout.attendance.button";
 import { getTodayAttendanceFn } from "#/server/get.attendance";
+import type { AttendanceLogoutType } from "../types/Attendance.Logout.Type";
+import { employeeAttendanceLogout } from "#/server/employee.attendance.logout";
 interface AttendanceData {
   checkIn: string;
   checkOut: string | null;
@@ -20,7 +22,7 @@ export default function AttendanceTimer() {
   const [remaining, setRemaining] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const autoLogoutTriggered = useRef<boolean>(false);
   // Fetch today's attendance
 useEffect(() => {
   const loadAttendance = async () => {
@@ -72,6 +74,32 @@ useEffect(() => {
 
     return () => clearInterval(interval);
   }, [attendance]);
+  // useEffect(()=>{
+  //   if(!attendance || attendance.checkOut || remaining > 0 || autoLogoutTriggered.current)
+  //     {
+  //       return;
+  //     }
+  //     autoLogoutTriggered.current = true;
+  //     const autoLogout = async () =>{
+  //      try {
+  //       const response : AttendanceLogoutType  = await employeeAttendanceLogout();
+  //       if(!response.success)
+  //       {
+  //         throw new Error("Automatic attendance checkout failed");
+  //       }
+  //       console.log("Logout response in frontend ",response);
+        
+  //       if(response.data.checkOut)
+  //       {
+  //         setAttendance((prev)=> prev ? {...prev, checkOut : new Date(response.data.checkOut).toISOString(), logoutType : "normal"} : prev);
+  //       }
+  //      } catch (error) {
+  //       console.error(error);
+  //       autoLogoutTriggered.current = false;
+  //      }
+  //     };  
+  //     autoLogout();
+  // }, [attendance, remaining]);
   if (loading) {
     return (
       <div className="rounded-xl border p-5 dark:border-neutral-700 animate-pulse">

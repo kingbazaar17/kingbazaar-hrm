@@ -23,6 +23,7 @@
     "@tanstack/react-start": "1.169.4",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "argon2": "^0.45.1",
+    "chart.js": "^4.6.4",
     "dotenv": "^18.0.9",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^1.88.0",

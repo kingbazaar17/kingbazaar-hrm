@@ -31,7 +31,7 @@ const GetAllEmployeeList = () => {
 
   return (
 
-<section className="w-full flex flex-col gap-5">
+<section className="max-w-2xl mx-auto flex flex-col gap-5">
 
   {/* Header */}
   <div className="flex items-center justify-between">
