@@ -54,124 +54,133 @@ function RouteComponent() {
   };
 
   return (
-    <main className="auto-theme flex min-h-screen items-center justify-center px-4 py-10">
 
-      <div className="w-full max-w-md rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-neutral-800 p-7 shadow-lg sm:p-9">
+<main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080b18] px-4 py-10 text-white">
 
-        {/* Brand */}
-        <div className="mb-8 text-center">
+  {/* Ambient glow */}
+  <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
+  <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-rose-500/20 blur-[120px]" />
+  <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/10 blur-[100px]" />
 
-          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-900 text-white dark:bg-neutral-200 dark:text-black">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25"
-              height="25"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-          </div>
+  <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#111629]/90 p-7 shadow-[0_0_50px_rgba(59,130,246,0.08),0_0_80px_rgba(244,63,94,0.05)] backdrop-blur-xl sm:p-9">
 
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Welcome back
-          </h1>
+    {/* Brand */}
+    <div className="mb-8 text-center">
+      <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-400/20 bg-gradient-to-br from-blue-500 to-rose-500 text-white shadow-[0_0_25px_rgba(96,165,250,0.3)]">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="25"
+          height="25"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
 
-          <p className="mt-2 text-sm opacity-60">
-            Login to your employee portal
-          </p>
-        </div>
+      <h1 className="text-2xl font-semibold tracking-tight text-white">
+        Welcome back
+      </h1>
 
-        {/* Login form */}
-        <form className="space-y-5" onSubmit={onSubmitAdminLogin}>
+      <p className="mt-2 text-sm text-slate-400">
+        Login to your employee portal
+      </p>
+    </div>
 
-          <div>
-            <label
-              htmlFor="employeeId"
-              className="mb-2 block text-sm font-medium"
-            >
-              Employee ID
-            </label>
+    {/* Login form */}
+    <form className="space-y-5" onSubmit={onSubmitAdminLogin}>
 
-            <input
-              id="employeeId"
-              name="employeeId"
-              type="text"
-              autoComplete="username"
-              placeholder="Enter your employee ID"
-              required
-              className="w-full rounded-xl border border-black/10 dark:border-white/10 bg-gray-100 dark:bg-neutral-900 px-4 py-3 text-sm text-black dark:text-white outline-none transition placeholder:text-gray-500 dark:placeholder:text-neutral-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-            />
-          </div>
+      <div>
+        <label
+          htmlFor="employeeId"
+          className="mb-2 block text-sm font-medium text-slate-200"
+        >
+          Employee ID
+        </label>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="mb-2 block text-sm font-medium"
-            >
-              Password
-            </label>
-            <div>
-              <div className="relative">
-                <input
-                  id="password"
-                  name="password"
-                  type={showpassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  required
-                  className="w-full rounded-xl border border-black/10 dark:border-white/10 bg-gray-100 dark:bg-neutral-900 px-4 py-3 pr-12 text-sm text-black dark:text-white outline-none transition placeholder:text-gray-500 dark:placeholder:text-neutral-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-                />
+        <input
+          id="employeeId"
+          name="employeeId"
+          type="text"
+          autoComplete="username"
+          placeholder="Enter your employee ID"
+          required
+          className="w-full rounded-xl border border-white/10 bg-[#0b1020] px-4 py-3 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 hover:border-blue-400/30 focus:border-blue-400/70 focus:ring-4 focus:ring-blue-500/10 focus:shadow-[0_0_18px_rgba(59,130,246,0.12)]"
+        />
+      </div>
 
-                <button
-                  type="button"
-                  onClick={() => setShowpassword(!showpassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
-                  aria-label={showpassword ? "Hide password" : "Show password"}
-                >
-                  {showpassword ? (
-                    <LuEye size={19} />
-                  ) : (
-                    <LuEyeClosed size={19} />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
+      <div>
+        <label
+          htmlFor="password"
+          className="mb-2 block text-sm font-medium text-slate-200"
+        >
+          Password
+        </label>
+
+        <div className="relative">
+          <input
+            id="password"
+            name="password"
+            type={showpassword ? "text" : "password"}
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            required
+            className="w-full rounded-xl border border-white/10 bg-[#0b1020] px-4 py-3 pr-12 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 hover:border-rose-400/30 focus:border-rose-400/70 focus:ring-4 focus:ring-rose-500/10 focus:shadow-[0_0_18px_rgba(244,63,94,0.12)]"
+          />
 
           <button
-            type="submit"
-            disabled={loading}
-            className="interactive-button w-full disabled:cursor-not-allowed disabled:opacity-50"
+            type="button"
+            onClick={() => setShowpassword(!showpassword)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors hover:text-blue-300"
+            aria-label={showpassword ? "Hide password" : "Show password"}
           >
-            {loading ? "Signing in..." : "Sign in to dashboard"}
+            {showpassword ? (
+              <LuEye size={19} />
+            ) : (
+              <LuEyeClosed size={19} />
+            )}
           </button>
-
-          <div className="flex flex-col items-center gap-y-5">
-            <p className="text-sm opacity-60">
-              You can edit your details in dashboard
-            </p>
-          </div>
-
-          {error && (
-            <div className="mt-2 text-center text-sm font-semibold text-red-500">
-              {error}
-            </div>
-          )}
-        </form>
-
-        <div className="mt-7 border-t border-black/10 dark:border-white/10 pt-5">
-          <p className="text-center text-xs leading-5 opacity-50">
-            Secure access · Employee Only
-          </p>
         </div>
       </div>
-    </main>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-indigo-500 to-rose-500 px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_25px_rgba(99,102,241,0.25)] transition-all duration-300 hover:shadow-[0_4px_30px_rgba(236,72,153,0.3)] hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span className="relative z-10">
+          {loading ? "Signing in..." : "Sign in to dashboard"}
+        </span>
+      </button>
+
+      <div className="flex flex-col items-center gap-y-5">
+        <p className="text-sm text-slate-500">
+          You can edit your details in dashboard
+        </p>
+      </div>
+
+      {error && (
+        <div className="mt-2 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-center text-sm font-medium text-rose-400">
+          {error}
+        </div>
+      )}
+    </form>
+
+    <div className="mt-7 border-t border-white/10 pt-5">
+      <p className="text-center text-xs leading-5 text-slate-500">
+        <span className="text-blue-400">Secure access</span>
+        {" · "}
+        Employee Only
+      </p>
+    </div>
+  </div>
+</main>
+
   );
 }

@@ -41,3 +41,16 @@ button {
 option {
   @apply dark:bg-black dark:text-white not-dark:bg-white not-dark:text-white
 }
+@keyframes gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@utility animate-gradient-flow {
+    background-size: 200% 200%;
+    animation: gradient-flow 4s linear infinite alternate;
+}
